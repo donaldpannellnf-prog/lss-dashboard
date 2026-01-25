@@ -367,7 +367,7 @@
       </h2>
       <div class="heroArt" id="heroArt"></div>
       <div class="small" style="margin-top:10px">
-        Want a real photo? Upload <b>assets/hero.jpg</b> to this GitHub repo later and it will automatically appear.
+        Want a real photo? Upload <b>hero.jpg</b> to this GitHub repo later and it will automatically appear.
       </div>
     </div>
   </section>
@@ -608,14 +608,14 @@
     faq.appendChild(box);
   });
 
-  // Optional hero photo: if you upload assets/hero.jpg, it will appear
+  // Optional hero photo: if you upload hero.jpg, it will appear
   // (No crash if missing.)
   const img = new Image();
   img.onload = () => {
     const art = $("heroArt");
-    art.style.background = `url("assets/hero.jpg") center/cover no-repeat`;
+    art.style.background = `url("hero.jpg") center/cover no-repeat`;
   };
-  img.src = "assets/hero.jpg";
+  img.src = "hero.jpg";
 
   $("yr").textContent = new Date().getFullYear();
 
@@ -663,3 +663,4 @@
 </script>
 </body>
 </html>
+
