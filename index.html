@@ -6,16 +6,12 @@
   <title>LSS — Public Dashboard</title>
 
   <style>
-    /* =========================
-       THEME (brighter + inviting)
-       ========================= */
     :root{
       --bg1:#f6f8ff;
       --bg2:#eef6ff;
       --bg3:#fff7f0;
 
       --card:#ffffffcc;
-      --cardSolid:#ffffff;
       --line:rgba(12,16,28,.10);
 
       --text:#0f172a;
@@ -45,102 +41,125 @@
       min-height:100vh;
     }
 
-    a{color:inherit}
+    /* ===== Hero image as aesthetic (NOT a separate section) ===== */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:-40px;
+      background:
+        linear-gradient(180deg, rgba(246,248,255,.78), rgba(238,246,255,.76) 45%, rgba(255,247,240,.80)),
+        url("hero.jpg") center/cover no-repeat;
+      filter: saturate(1.05) contrast(1.02);
+      opacity:.18;               /* aesthetic strength */
+      pointer-events:none;
+      z-index:-2;
+    }
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(900px 600px at 20% 10%, rgba(14,165,233,.18), transparent 55%),
+        radial-gradient(900px 600px at 80% 15%, rgba(34,197,94,.12), transparent 55%),
+        radial-gradient(900px 600px at 50% 90%, rgba(251,113,133,.10), transparent 55%);
+      pointer-events:none;
+      z-index:-1;
+    }
+
     .wrap{max-width:1100px;margin:0 auto;padding:22px 16px 56px}
 
-    /* =========================
-       HEADER
-       ========================= */
     header{
       position:sticky; top:0; z-index:50;
-      background: rgba(255,255,255,.72);
+      background: rgba(255,255,255,.75);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
 
     .top{
-      display:flex; gap:14px; flex-wrap:wrap;
-      align-items:flex-start; justify-content:space-between;
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .brand{
+      flex:1 1 520px;
+      text-align:center;
     }
 
     .brand h1{
       margin:0;
-      font-size:22px;
+      font-size:24px;
       letter-spacing:.2px;
-      display:flex; align-items:center; gap:10px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
     }
+
     .badge{
-      display:inline-flex; align-items:center; gap:8px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
       padding:7px 10px;
       border-radius:999px;
       background:rgba(14,165,233,.10);
       border:1px solid rgba(14,165,233,.20);
       color:#075985;
       font-size:12px;
-      font-weight:700;
+      font-weight:800;
     }
+
     .sub{
-      margin:7px 0 0;
+      margin:8px auto 0;
       color:var(--muted);
       font-size:13px;
       line-height:1.45;
-      max-width:72ch;
+      max-width:78ch;
     }
 
     .actions{
-      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
-      justify-content:flex-end;
+      flex:1 1 420px;
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
     }
 
     .pill{
-      display:inline-flex; align-items:center; gap:8px;
-      padding:9px 11px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
       border-radius:999px;
-      background:rgba(255,255,255,.75);
+      background:rgba(255,255,255,.85);
       border:1px solid var(--line);
       color:var(--muted);
       font-size:13px;
       box-shadow: var(--shadow2);
+      white-space:nowrap;
     }
     .pill b{color:var(--text)}
+    .dot{
+      width:9px;height:9px;border-radius:999px;
+      background:var(--accent);
+      box-shadow:0 0 0 4px rgba(14,165,233,.15);
+    }
+    .dot.g{background:var(--accent2);box-shadow:0 0 0 4px rgba(34,197,94,.15);}
+    .dot.r{background:var(--accent3);box-shadow:0 0 0 4px rgba(251,113,133,.15);}
 
-    .btn{
-      cursor:pointer;
-      border:1px solid var(--line);
-      background:rgba(255,255,255,.88);
-      border-radius:12px;
-      padding:10px 12px;
-      font-weight:800;
-      font-size:13px;
-      color:var(--text);
-      box-shadow: var(--shadow2);
-      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
-      user-select:none;
-      text-decoration:none;
-      display:inline-flex; align-items:center; gap:8px;
-    }
-    .btn:hover{transform:translateY(-1px); box-shadow: var(--shadow)}
-    .btn:active{transform:translateY(0px)}
-    .btn.primary{
-      border-color: rgba(14,165,233,.30);
-      background: linear-gradient(180deg, rgba(14,165,233,.18), rgba(14,165,233,.06));
-    }
-    .btn.good{
-      border-color: rgba(34,197,94,.30);
-      background: linear-gradient(180deg, rgba(34,197,94,.18), rgba(34,197,94,.06));
+    main{
+      padding-top:14px;
     }
 
-    /* =========================
-       LAYOUT / CARDS
-       ========================= */
-    .grid{
-      display:grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap:14px;
-      margin-top:14px;
-    }
-    @media (max-width: 920px){
-      .grid{grid-template-columns:1fr}
+    /* ===== Consistent spacing so nothing overlaps ===== */
+    .stack{
+      display:flex;
+      flex-direction:column;
+      gap:14px;     /* IMPORTANT: card spacing */
     }
 
     .card{
@@ -148,179 +167,118 @@
       border:1px solid var(--line);
       border-radius: var(--r);
       box-shadow: var(--shadow);
-      padding:16px;
-      position:relative;
+      padding:18px;
       overflow:hidden;
-
-      transform: translateY(8px);
-      opacity:0;
-      animation: riseIn .55s ease forwards;
-    }
-    .card:nth-child(1){animation-delay:.05s}
-    .card:nth-child(2){animation-delay:.10s}
-    .card:nth-child(3){animation-delay:.15s}
-    .card:nth-child(4){animation-delay:.20s}
-    .card:nth-child(5){animation-delay:.25s}
-    .card:nth-child(6){animation-delay:.30s}
-
-    @keyframes riseIn{
-      to{transform: translateY(0); opacity:1;}
     }
 
     .card h2{
       margin:0 0 10px;
-      font-size:15.5px;
+      font-size:16px;
       letter-spacing:.2px;
-      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      text-align:center;
     }
 
+    .small{font-size:12.5px; line-height:1.5; color:var(--muted); text-align:center}
     .muted{color:var(--muted)}
-    .small{font-size:12.5px; line-height:1.5; color:var(--muted)}
-    .list{margin:0; padding-left:18px; line-height:1.65; color:var(--muted)}
 
     .kpis{
       display:grid;
       grid-template-columns: repeat(4, 1fr);
       gap:10px;
+      margin-top:10px;
     }
     @media (max-width: 920px){ .kpis{grid-template-columns:repeat(2,1fr)} }
     @media (max-width: 520px){ .kpis{grid-template-columns:1fr} }
 
     .kpi{
-      background: rgba(255,255,255,.8);
+      background: rgba(255,255,255,.90);
       border:1px solid var(--line);
       border-radius: 16px;
       padding:12px;
       box-shadow: var(--shadow2);
       transition: transform .15s ease;
+      text-align:center;
     }
     .kpi:hover{transform: translateY(-2px)}
     .kpi .lab{font-size:12px; color:var(--muted)}
     .kpi .val{font-size:20px; font-weight:900; margin-top:4px}
     .kpi .note{font-size:12px; color:var(--muted); margin-top:6px; line-height:1.35}
 
-    .tag{
-      display:inline-flex; align-items:center; gap:8px;
-      padding:7px 10px;
-      border-radius:999px;
-      background:rgba(255,255,255,.85);
-      border:1px solid var(--line);
-      color:var(--muted);
-      font-size:12px;
-      box-shadow: var(--shadow2);
-    }
-    .dot{width:9px; height:9px; border-radius:99px; background:var(--accent); box-shadow:0 0 0 4px rgba(14,165,233,.15)}
-    .dot.g{background:var(--accent2); box-shadow:0 0 0 4px rgba(34,197,94,.15)}
-    .dot.r{background:var(--accent3); box-shadow:0 0 0 4px rgba(251,113,133,.15)}
-
-    .two{
+    .grid{
       display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:10px;
-    }
-    @media (max-width: 650px){
-      .two{grid-template-columns:1fr}
-    }
-
-    .callout{
-      border:1px dashed rgba(12,16,28,.18);
-      background: rgba(255,255,255,.72);
-      border-radius:16px;
-      padding:12px;
-    }
-
-    /* =========================
-       HERO PHOTO AREA
-       ========================= */
-    .hero{
-      display:grid;
-      grid-template-columns: 1.1fr .9fr;
+      grid-template-columns: 1fr 1fr;
       gap:14px;
-      align-items:stretch;
-      margin-top:14px;
     }
-    @media(max-width:920px){ .hero{grid-template-columns:1fr} }
-
-    .heroBox{
-      background: rgba(255,255,255,.72);
-      border:1px solid var(--line);
-      border-radius: var(--r);
-      box-shadow: var(--shadow);
-      padding:18px;
-      overflow:hidden;
-
-      transform: translateY(8px);
-      opacity:0;
-      animation: riseIn .55s ease forwards;
-      animation-delay: .03s;
+    @media (max-width: 920px){
+      .grid{grid-template-columns:1fr}
     }
 
-    .heroArt{
-      border-radius: 16px;
+    .listWrap{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      margin-top:10px;
+    }
+
+    .panel{
+      background: rgba(255,255,255,.86);
       border:1px solid var(--line);
-      background:
-        radial-gradient(700px 300px at 20% 15%, rgba(14,165,233,.35), transparent 55%),
-        radial-gradient(700px 300px at 80% 30%, rgba(34,197,94,.28), transparent 55%),
-        radial-gradient(700px 300px at 45% 85%, rgba(251,113,133,.26), transparent 55%),
-        linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.75));
-      min-height: 220px;
+      border-radius:16px;
+      padding:14px;
       box-shadow: var(--shadow2);
-      position:relative;
-      overflow:hidden;
+    }
+    .panelTitle{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      font-weight:900;
+      margin-bottom:8px;
+      text-align:center;
     }
 
-    .heroArt:before{
-      content:"";
-      position:absolute; inset:-40px;
-      background: repeating-linear-gradient(
-        45deg,
-        rgba(2,6,23,.05),
-        rgba(2,6,23,.05) 10px,
-        rgba(255,255,255,.0) 10px,
-        rgba(255,255,255,.0) 22px
-      );
-      transform: rotate(2deg);
-      opacity:.55;
-    }
-
-    .nav{
-      display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;
-    }
-    .nav a{
-      text-decoration:none;
-      border:1px solid var(--line);
-      background:rgba(255,255,255,.82);
-      padding:8px 10px;
-      border-radius:999px;
+    ul, ol{
+      margin:0;
+      padding-left:18px;
       color:var(--muted);
-      font-size:12px;
-      box-shadow: var(--shadow2);
+      line-height:1.65;
     }
-    .nav a:hover{color:var(--text)}
 
-    /* =========================
-       TOAST
-       ========================= */
-    .toast{
-      position:fixed; left:50%; bottom:18px;
-      transform:translateX(-50%);
-      background: rgba(255,255,255,.95);
-      border:1px solid var(--line);
-      border-radius:999px;
-      padding:10px 12px;
-      box-shadow: var(--shadow);
-      display:none;
-      z-index:100;
-      color:var(--text);
-      font-size:13px;
-      font-weight:800;
+    .tickerRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-top:10px;
     }
+
+    .ticker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      background: rgba(255,255,255,.88);
+      border:1px solid var(--line);
+      box-shadow: var(--shadow2);
+      font-size:13px;
+      color:var(--muted);
+    }
+    .ticker strong{color:var(--text); font-weight:900}
+    .ticker .mono{font-variant-numeric: tabular-nums}
 
     footer{
       text-align:center;
-      padding-top:22px;
+      padding-top:18px;
       color:var(--muted);
       font-size:12px;
+    }
+
+    /* subtle, clean animation */
+    .card{ animation: riseIn .45s ease both; }
+    @keyframes riseIn{
+      from{opacity:0; transform: translateY(8px)}
+      to{opacity:1; transform: translateY(0)}
     }
   </style>
 </head>
@@ -332,144 +290,133 @@
       <div class="brand">
         <h1 id="brandTitle">Life Systems Studio <span class="badge">Public Dashboard</span></h1>
         <div class="sub" id="brandSub"></div>
-        <div class="nav" id="nav"></div>
+
+        <!-- tickers centered under title -->
+        <div class="tickerRow">
+          <div class="ticker" title="Countdown to April 1st">
+            <span class="dot"></span>
+            <span>Project ends:</span>
+            <strong class="mono" id="countdown">—</strong>
+          </div>
+
+          <div class="ticker" title="Projection based on days remaining until end of March">
+            <span class="dot g"></span>
+            <span>Satisfied customers (projection):</span>
+            <strong class="mono" id="satisfied">—</strong>
+          </div>
+        </div>
+
+        <div class="small" id="tickerNote"></div>
       </div>
 
       <div class="actions">
-        <div class="pill">📅 <b id="asOf">—</b></div>
-        <div class="pill">✨ <b>Brighter build</b></div>
-        <button class="btn primary" id="copyPitchBtn">Copy 20-sec Pitch</button>
-        <button class="btn good" id="copyUpdateBtn">Copy Update Note</button>
+        <div class="pill"><span class="dot r"></span> As of: <b id="asOf">—</b></div>
+        <div class="pill"><span class="dot g"></span> No tracking • Public-safe</div>
       </div>
     </div>
   </div>
 </header>
 
 <main class="wrap">
+  <div class="stack">
 
-  <!-- HERO -->
-  <section class="hero" id="top">
-    <div class="heroBox">
-      <h2 style="margin:0 0 10px">Welcome</h2>
-      <div class="small" id="welcomeText"></div>
-      <div style="height:10px"></div>
-      <div class="tag"><span class="dot"></span>Less friction. Better placement.</div>
-      <div style="height:10px"></div>
-      <div class="small">
-        This page is designed to be shared publicly (LinkedIn, Facebook, stakeholders). No client private data.
-      </div>
-    </div>
+    <section class="card">
+      <h2>Snapshot</h2>
+      <div class="small" id="snapshotNote"></div>
+      <div class="kpis" id="kpis"></div>
+    </section>
 
-    <div class="heroBox" aria-label="Hero image area">
-      <h2 style="margin:0 0 10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
-        Visual
-        <span class="tag"><span class="dot g"></span>Optional photo area</span>
-      </h2>
-      <div class="heroArt" id="heroArt"></div>
-      <div class="small" style="margin-top:10px">
-        Want a real photo? Upload <b>hero.jpg</b> to this GitHub repo later and it will automatically appear.
-      </div>
-    </div>
-  </section>
-
-  <!-- SNAPSHOT KPIs -->
-  <section class="card" id="snapshot">
-    <h2>📊 Snapshot <span class="tag"><span class="dot g"></span>Proof of work</span></h2>
-    <div class="kpis" id="kpis"></div>
-    <div class="small" style="margin-top:10px" id="snapshotNote"></div>
-  </section>
-
-  <div class="grid">
-    <!-- LEFT -->
-    <section class="card" id="what">
-      <h2>🧭 What we do <span class="tag"><span class="dot"></span>Plain language</span></h2>
+    <section class="card">
+      <h2>What LSS Does</h2>
       <div class="small" id="mission"></div>
 
-      <div style="height:12px"></div>
-      <h2>🧰 Deliverables <span class="tag"><span class="dot g"></span>What people receive</span></h2>
-      <ul class="list" id="deliverables"></ul>
+      <div class="grid" style="margin-top:14px;">
+        <div class="panel">
+          <div class="panelTitle"><span class="dot g"></span>Deliverables</div>
+          <ul id="deliverables"></ul>
+        </div>
 
-      <div style="height:12px"></div>
-      <h2>📦 Offers <span class="tag"><span class="dot r"></span>Ways to engage</span></h2>
-      <ul class="list" id="offers"></ul>
+        <div class="panel">
+          <div class="panelTitle"><span class="dot"></span>Offers</div>
+          <ul id="offers"></ul>
+        </div>
+      </div>
     </section>
 
-    <!-- RIGHT -->
-    <section class="card" id="roadmap">
-      <h2>🗺️ Roadmap <span class="tag"><span class="dot"></span>Now → Next → Later</span></h2>
+    <section class="card">
+      <h2>Roadmap</h2>
+      <div class="small">A simple Now → Next → Later view stakeholders can understand quickly.</div>
 
-      <div class="two">
-        <div>
-          <div class="tag"><span class="dot g"></span>Now</div>
-          <ul class="list" id="now"></ul>
+      <div class="grid" style="margin-top:14px;">
+        <div class="panel">
+          <div class="panelTitle"><span class="dot g"></span>Now</div>
+          <ul id="now"></ul>
         </div>
-        <div>
-          <div class="tag"><span class="dot"></span>Next</div>
-          <ul class="list" id="next"></ul>
+
+        <div class="panel">
+          <div class="panelTitle"><span class="dot"></span>Next</div>
+          <ul id="next"></ul>
         </div>
       </div>
 
-      <div style="height:10px"></div>
-      <div>
-        <div class="tag"><span class="dot r"></span>Later</div>
-        <ul class="list" id="later"></ul>
+      <div class="panel" style="margin-top:14px;">
+        <div class="panelTitle"><span class="dot r"></span>Later</div>
+        <ul id="later"></ul>
       </div>
-
-      <div style="height:14px"></div>
-      <h2>🤝 Who it’s for</h2>
-      <ul class="list" id="who"></ul>
     </section>
+
+    <section class="card">
+      <h2>How It Works</h2>
+      <div class="small" id="howIntro"></div>
+      <div class="panel" style="margin-top:14px;">
+        <ol id="howSteps"></ol>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>FAQ</h2>
+      <div class="listWrap" id="faq"></div>
+    </section>
+
+    <footer>© <span id="yr"></span> Life Systems Studio • Hosted on GitHub Pages</footer>
   </div>
-
-  <!-- HOW IT WORKS -->
-  <section class="card" id="how">
-    <h2>⚙️ How it works <span class="tag"><span class="dot"></span>Simple process</span></h2>
-    <ol class="list" id="howSteps"></ol>
-    <div class="callout" style="margin-top:12px">
-      <div class="small" id="noteBlock"></div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="card" id="faq">
-    <h2>❓ FAQ <span class="tag"><span class="dot g"></span>Public-safe</span></h2>
-    <div id="faqList"></div>
-  </section>
-
-  <footer>© <span id="yr"></span> Life Systems Studio • Hosted on GitHub Pages • No tracking • No private data</footer>
 </main>
 
-<div class="toast" id="toast">Copied.</div>
-
 <script>
-  /* =========================================
+  /* ======================
      EDIT ONLY THIS CONFIG
-     (Everything else is layout/behavior)
-     ========================================= */
+     ====================== */
   const CFG = {
     title: "Life Systems Studio",
-    subtitle: "A public, shareable proof-of-work dashboard: mission, roadmap, and a stakeholder-friendly snapshot.",
+    subtitle: "A public proof-of-work dashboard: what we do, what we’re building, and a clear stakeholder snapshot (no private data).",
+
+    // Tick 1: countdown target (April 1st)
+    countdownTargetISO: "2026-04-01T00:00:00",
+
+    // Tick 2: projection to end of March
+    // Projection = baseSatisfied * (growthFactor ** daysRemainingToEndOfMarch)
+    baseSatisfied: 3,
+    growthFactor: 2.387,
+
+    tickerNote: "Countdown runs to April 1st. The projection uses days remaining until March 31st.",
+
     asOf: new Date().toISOString().slice(0,10),
 
-    welcomeText:
-      "We build lightweight systems for people (and small teams) who want structure that actually holds. Think: clarity maps, tiny dashboards, and step-by-step resets that reduce friction.",
-
-    snapshotNote:
-      "Tip: These numbers can be small or even ‘Pilot phase’. The key is that they’re honest and updated periodically.",
+    snapshotNote: "Keep this simple and honest. Stakeholders care more about clarity than huge numbers.",
 
     kpis: [
       { label: "Public tools shipped", value: "1", note: "This dashboard is tool #1." },
       { label: "Templates in library", value: "3", note: "Intake, reset, follow-up." },
       { label: "Workshops delivered", value: "0", note: "Launching weekly cadence." },
-      { label: "Partner pilots", value: "Open", note: "Seeking a first pilot." }
+      { label: "Partner pilots", value: "Open", note: "Seeking first pilot." }
     ],
 
     mission:
-      "Life Systems Studio helps people rebuild structure after chaos by reducing friction and placing the next right piece—one step at a time.",
+      "We help people (and small teams) rebuild structure after chaos by reducing friction and placing the next right piece—one step at a time.",
 
     deliverables: [
-      "Clarity map (priorities, open loops, bottlenecks)",
-      "Simple dashboards + templates (easy to reuse)",
+      "Clarity map: priorities, open loops, bottlenecks",
+      "Lightweight dashboards + templates (easy to reuse)",
       "Workshop insight sheet + action plan",
       "Optional weekly cadence for momentum"
     ],
@@ -498,169 +445,131 @@
       ]
     },
 
-    whoItsFor: [
-      "People rebuilding structure after chaos",
-      "Small teams needing clarity + execution rhythm",
-      "Community orgs, coaches, counselors, and connectors",
-      "Stakeholders who want a simple proof-of-work view"
-    ],
-
+    howIntro: "A calm, repeatable process. No complicated systems—just structure that holds under stress.",
     howSteps: [
-      "Quick intake (what’s currently chaotic, what’s urgent, what’s stuck)",
-      "Map the friction: identify bottlenecks and ‘open tabs’",
+      "Quick intake: what’s chaotic, urgent, and stuck",
+      "Map friction: bottlenecks + open tabs",
       "Choose the smallest next piece that creates momentum",
-      "Drop in a simple dashboard/template to hold the system",
-      "Follow-up with a short action plan (and optional cadence)"
+      "Drop in a template/dashboard to hold the system",
+      "Send a short action plan + optional cadence"
     ],
-
-    noteBlock:
-      "Everything on this page is designed to be public-safe. No personal client details, no private documents. Just a clear snapshot of what we’re building.",
 
     faq: [
-      { q: "Is this a real company dashboard or a demo?", a: "It’s real and intentionally lightweight—built to be shared publicly as proof-of-work." },
-      { q: "Do you store user data here?", a: "No. This page has no tracking, logins, or data collection." },
-      { q: "Can this dashboard evolve over time?", a: "Yes—this is a living page. Updating the KPI numbers and roadmap keeps it credible." },
-      { q: "What makes LSS different?", a: "We bias toward simple systems that hold under stress—less friction, better placement." }
-    ],
-
-    pitch20s:
-      "Life Systems Studio helps people rebuild structure after chaos. We reduce friction with simple dashboards, templates, and reset sessions—so the next right piece gets placed and momentum returns.",
-
-    updateNote:
-      "Update: LSS public dashboard refreshed. Roadmap and snapshot updated. Building in public—more tools coming."
+      { q: "Is this page public on purpose?", a: "Yes—this is a shareable stakeholder view (no client private data)." },
+      { q: "Do you track visitors or collect data?", a: "No. No logins, no analytics, no data collection." },
+      { q: "What makes LSS different?", a: "We bias toward simple systems that hold under stress—less friction, better placement." },
+      { q: "Can this evolve over time?", a: "Yes—update KPIs and roadmap occasionally to keep it credible." }
+    ]
   };
 
-  /* ======================
-     RENDER
-     ====================== */
-  const $ = (id)=>document.getElementById(id);
+  /* ==============
+     RENDER HELPERS
+     ============== */
+  const $ = (id) => document.getElementById(id);
+  function esc(s){return String(s).replace(/[&<>"']/g, c=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));}
+  function renderList(id, arr){
+    const el=$(id); el.innerHTML="";
+    (arr||[]).forEach(x=>{const li=document.createElement("li"); li.textContent=x; el.appendChild(li);});
+  }
 
-  $("brandTitle").innerHTML = `${escapeHtml(CFG.title)} <span class="badge">Public Dashboard</span>`;
+  /* =========
+     SET TEXT
+     ========= */
+  $("brandTitle").innerHTML = `${esc(CFG.title)} <span class="badge">Public Dashboard</span>`;
   $("brandSub").textContent = CFG.subtitle;
+  $("tickerNote").textContent = CFG.tickerNote;
   $("asOf").textContent = CFG.asOf;
-  $("welcomeText").textContent = CFG.welcomeText;
+
   $("snapshotNote").textContent = CFG.snapshotNote;
   $("mission").textContent = CFG.mission;
-
-  // nav anchors (adds scroll + makes long page feel intentional)
-  const navItems = [
-    ["Top", "#top"],
-    ["Snapshot", "#snapshot"],
-    ["What we do", "#what"],
-    ["Roadmap", "#roadmap"],
-    ["How it works", "#how"],
-    ["FAQ", "#faq"]
-  ];
-  const nav = $("nav");
-  nav.innerHTML = "";
-  navItems.forEach(([label, href])=>{
-    const a = document.createElement("a");
-    a.href = href;
-    a.textContent = label;
-    nav.appendChild(a);
-  });
+  $("howIntro").textContent = CFG.howIntro;
+  $("yr").textContent = new Date().getFullYear();
 
   // KPIs
-  const kpis = $("kpis");
-  kpis.innerHTML = "";
+  const kpisEl = $("kpis");
+  kpisEl.innerHTML = "";
   CFG.kpis.forEach(k=>{
     const div = document.createElement("div");
     div.className = "kpi";
     div.innerHTML = `
-      <div class="lab">${escapeHtml(k.label)}</div>
-      <div class="val">${escapeHtml(String(k.value))}</div>
-      <div class="note">${escapeHtml(k.note || "")}</div>
+      <div class="lab">${esc(k.label)}</div>
+      <div class="val">${esc(String(k.value))}</div>
+      <div class="note">${esc(k.note||"")}</div>
     `;
-    kpis.appendChild(div);
+    kpisEl.appendChild(div);
   });
 
   renderList("deliverables", CFG.deliverables);
   renderList("offers", CFG.offers);
-
   renderList("now", CFG.roadmap.now);
   renderList("next", CFG.roadmap.next);
   renderList("later", CFG.roadmap.later);
 
-  renderList("who", CFG.whoItsFor);
-
-  // How steps (ordered list)
-  const how = $("howSteps");
-  how.innerHTML = "";
-  CFG.howSteps.forEach(step=>{
-    const li = document.createElement("li");
-    li.textContent = step;
-    how.appendChild(li);
-  });
-
-  $("noteBlock").textContent = CFG.noteBlock;
+  // How steps
+  const howEl = $("howSteps");
+  howEl.innerHTML="";
+  CFG.howSteps.forEach(s=>{const li=document.createElement("li"); li.textContent=s; howEl.appendChild(li);});
 
   // FAQ
-  const faq = $("faqList");
-  faq.innerHTML = "";
+  const faqEl = $("faq");
+  faqEl.innerHTML="";
   CFG.faq.forEach(item=>{
     const box = document.createElement("div");
-    box.className = "callout";
-    box.style.marginTop = "10px";
-    box.innerHTML = `
-      <div style="font-weight:900;margin-bottom:6px;">${escapeHtml(item.q)}</div>
-      <div class="small">${escapeHtml(item.a)}</div>
-    `;
-    faq.appendChild(box);
+    box.className = "panel";
+    box.innerHTML = `<div class="panelTitle" style="justify-content:flex-start; font-weight:900;">
+        <span class="dot"></span>${esc(item.q)}
+      </div>
+      <div class="small" style="text-align:left">${esc(item.a)}</div>`;
+    faqEl.appendChild(box);
   });
 
-  // Optional hero photo: if you upload hero.jpg, it will appear
-  // (No crash if missing.)
-  const img = new Image();
-  img.onload = () => {
-    const art = $("heroArt");
-    art.style.background = `url("hero.jpg") center/cover no-repeat`;
-  };
-  img.src = "hero.jpg";
-
-  $("yr").textContent = new Date().getFullYear();
-
-  // Copy buttons
-  $("copyPitchBtn").addEventListener("click", ()=>copyText(CFG.pitch20s, "Pitch copied."));
-  $("copyUpdateBtn").addEventListener("click", ()=>copyText(CFG.updateNote, "Update note copied."));
-
-  function renderList(id, arr){
-    const el = $(id);
-    el.innerHTML = "";
-    (arr || []).forEach(x=>{
-      const li = document.createElement("li");
-      li.textContent = x;
-      el.appendChild(li);
-    });
-  }
-
-  function copyText(text, msg){
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(()=>toast(msg)).catch(()=>fallbackCopy(text,msg));
-    }else{
-      fallbackCopy(text,msg);
+  /* ======================
+     TICKERS (live updating)
+     ====================== */
+  function endOfMarchLocal(now){
+    // March 31 at 23:59:59 of the current year (or next year if already past)
+    const y = now.getFullYear();
+    const eom = new Date(y, 2, 31, 23, 59, 59); // month 2 = March
+    if(now > eom){
+      return new Date(y+1, 2, 31, 23, 59, 59);
     }
-  }
-  function fallbackCopy(text,msg){
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand("copy");
-    document.body.removeChild(ta);
-    toast(msg);
-  }
-  function toast(msg){
-    const t = $("toast");
-    t.textContent = msg;
-    t.style.display = "block";
-    clearTimeout(window.__t);
-    window.__t = setTimeout(()=>t.style.display="none", 1400);
+    return eom;
   }
 
-  function escapeHtml(s){
-    return String(s).replace(/[&<>"']/g, (c)=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  function fmtDHMS(ms){
+    const s = Math.max(0, Math.floor(ms/1000));
+    const d = Math.floor(s / 86400);
+    const h = Math.floor((s % 86400) / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const ss = s % 60;
+    return `${d}d ${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(ss).padStart(2,"0")}`;
   }
+
+  function daysRemainingCeil(now, target){
+    const ms = target.getTime() - now.getTime();
+    return Math.max(0, Math.ceil(ms / 86400000));
+  }
+
+  const target = new Date(CFG.countdownTargetISO);
+
+  function tick(){
+    const now = new Date();
+
+    // Countdown to April 1
+    const cd = target.getTime() - now.getTime();
+    $("countdown").textContent = fmtDHMS(cd);
+
+    // Projection to end of March
+    const marchEnd = endOfMarchLocal(now);
+    const dRem = daysRemainingCeil(now, marchEnd);
+    const projected = CFG.baseSatisfied * Math.pow(CFG.growthFactor, dRem);
+
+    // keep readable: big numbers get commas
+    $("satisfied").textContent = `${Math.round(projected).toLocaleString()} (d=${dRem})`;
+  }
+
+  tick();
+  setInterval(tick, 1000);
 </script>
 </body>
 </html>
-
