@@ -3,363 +3,663 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Life Systems Studio — Stakeholder Dashboard</title>
+  <title>LSS — Public Dashboard</title>
+
   <style>
+    /* =========================
+       THEME (brighter + inviting)
+       ========================= */
     :root{
-      --bg:#0b1020; --bg2:#070a14; --card:rgba(255,255,255,.055);
-      --line:rgba(255,255,255,.10); --text:#eef1ff; --muted:#b8c0ff;
-      --shadow:0 14px 40px rgba(0,0,0,.38); --r:18px;
-      --g1:rgba(124,167,255,.17); --g2:rgba(124,255,197,.14);
-      --good:#7cffc5; --blue:#7ca7ff; --warn:#ffcf7c;
-      --btn:rgba(255,255,255,.07);
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0; color:var(--text);
-      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-      background:
-        radial-gradient(1100px 700px at 20% 0%, var(--g1), transparent 60%),
-        radial-gradient(900px 650px at 85% 10%, var(--g2), transparent 55%),
-        linear-gradient(180deg,var(--bg),var(--bg2) 70%);
-      min-height:100vh;
-    }
-    a{color:var(--text); text-decoration:none; border-bottom:1px solid rgba(255,255,255,.25)}
-    header{
-      position:sticky; top:0; z-index:10;
-      backdrop-filter: blur(10px);
-      background:rgba(11,16,32,.72);
-      border-bottom:1px solid var(--line);
-    }
-    .wrap{max-width:1120px;margin:0 auto;padding:18px 16px}
-    .top{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
-    h1{margin:0;font-size:22px;letter-spacing:.2px}
-    .sub{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.35;max-width:70ch}
-    .pillrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-    .pill{
-      display:inline-flex;gap:8px;align-items:center;
-      padding:10px 12px;border-radius:999px;
-      border:1px solid var(--line);
-      background:rgba(255,255,255,.04);
-      color:var(--muted);font-size:13px;
-    }
-    .pill b{color:var(--text)}
-    .btn{
-      cursor:pointer; user-select:none;
-      border:1px solid var(--line);
-      background:var(--btn); color:var(--text);
-      padding:10px 12px;border-radius:12px;
-      font-weight:700; font-size:13px;
-      transition:.14s transform,.14s background;
-    }
-    .btn:hover{background:rgba(255,255,255,.10)}
-    .btn:active{transform:translateY(1px)}
-    .btn.primary{
-      border-color:rgba(124,255,197,.35);
-      background:linear-gradient(180deg, rgba(124,255,197,.18), rgba(124,255,197,.08));
+      --bg1:#f6f8ff;
+      --bg2:#eef6ff;
+      --bg3:#fff7f0;
+
+      --card:#ffffffcc;
+      --cardSolid:#ffffff;
+      --line:rgba(12,16,28,.10);
+
+      --text:#0f172a;
+      --muted:#475569;
+
+      --accent:#0ea5e9;   /* sky */
+      --accent2:#22c55e;  /* green */
+      --accent3:#fb7185;  /* rose */
+
+      --shadow: 0 14px 40px rgba(2, 6, 23, .08);
+      --shadow2: 0 10px 26px rgba(2, 6, 23, .06);
+
+      --r:18px;
     }
 
-    main .wrap{padding-top:18px;padding-bottom:38px}
-    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-    @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:520px){.kpis{grid-template-columns:1fr}}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 15% 0%, rgba(14,165,233,.20), transparent 60%),
+        radial-gradient(1000px 650px at 85% 10%, rgba(34,197,94,.14), transparent 55%),
+        radial-gradient(900px 650px at 50% 95%, rgba(251,113,133,.14), transparent 55%),
+        linear-gradient(180deg,var(--bg1),var(--bg2) 50%, var(--bg3));
+      min-height:100vh;
+    }
+
+    a{color:inherit}
+    .wrap{max-width:1100px;margin:0 auto;padding:22px 16px 56px}
+
+    /* =========================
+       HEADER
+       ========================= */
+    header{
+      position:sticky; top:0; z-index:50;
+      background: rgba(255,255,255,.72);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .top{
+      display:flex; gap:14px; flex-wrap:wrap;
+      align-items:flex-start; justify-content:space-between;
+    }
+
+    .brand h1{
+      margin:0;
+      font-size:22px;
+      letter-spacing:.2px;
+      display:flex; align-items:center; gap:10px;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px;
+      border-radius:999px;
+      background:rgba(14,165,233,.10);
+      border:1px solid rgba(14,165,233,.20);
+      color:#075985;
+      font-size:12px;
+      font-weight:700;
+    }
+    .sub{
+      margin:7px 0 0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.45;
+      max-width:72ch;
+    }
+
+    .actions{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      justify-content:flex-end;
+    }
+
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:9px 11px;
+      border-radius:999px;
+      background:rgba(255,255,255,.75);
+      border:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+      box-shadow: var(--shadow2);
+    }
+    .pill b{color:var(--text)}
+
+    .btn{
+      cursor:pointer;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.88);
+      border-radius:12px;
+      padding:10px 12px;
+      font-weight:800;
+      font-size:13px;
+      color:var(--text);
+      box-shadow: var(--shadow2);
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+      user-select:none;
+      text-decoration:none;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow: var(--shadow)}
+    .btn:active{transform:translateY(0px)}
+    .btn.primary{
+      border-color: rgba(14,165,233,.30);
+      background: linear-gradient(180deg, rgba(14,165,233,.18), rgba(14,165,233,.06));
+    }
+    .btn.good{
+      border-color: rgba(34,197,94,.30);
+      background: linear-gradient(180deg, rgba(34,197,94,.18), rgba(34,197,94,.06));
+    }
+
+    /* =========================
+       LAYOUT / CARDS
+       ========================= */
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:14px;
+      margin-top:14px;
+    }
+    @media (max-width: 920px){
+      .grid{grid-template-columns:1fr}
+    }
+
     .card{
-      background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));
+      background: var(--card);
       border:1px solid var(--line);
-      border-radius:var(--r);
-      box-shadow:var(--shadow);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
       padding:16px;
+      position:relative;
+      overflow:hidden;
+
+      transform: translateY(8px);
+      opacity:0;
+      animation: riseIn .55s ease forwards;
     }
+    .card:nth-child(1){animation-delay:.05s}
+    .card:nth-child(2){animation-delay:.10s}
+    .card:nth-child(3){animation-delay:.15s}
+    .card:nth-child(4){animation-delay:.20s}
+    .card:nth-child(5){animation-delay:.25s}
+    .card:nth-child(6){animation-delay:.30s}
+
+    @keyframes riseIn{
+      to{transform: translateY(0); opacity:1;}
+    }
+
+    .card h2{
+      margin:0 0 10px;
+      font-size:15.5px;
+      letter-spacing:.2px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+
+    .muted{color:var(--muted)}
+    .small{font-size:12.5px; line-height:1.5; color:var(--muted)}
+    .list{margin:0; padding-left:18px; line-height:1.65; color:var(--muted)}
+
+    .kpis{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:10px;
+    }
+    @media (max-width: 920px){ .kpis{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width: 520px){ .kpis{grid-template-columns:1fr} }
+
     .kpi{
-      background:rgba(7,10,20,.33);
+      background: rgba(255,255,255,.8);
       border:1px solid var(--line);
-      border-radius:16px;
+      border-radius: 16px;
       padding:12px;
+      box-shadow: var(--shadow2);
+      transition: transform .15s ease;
     }
-    .kpi .lab{color:var(--muted);font-size:12px}
-    .kpi .val{font-size:20px;font-weight:900;margin-top:4px}
-    .kpi .note{margin-top:6px;color:var(--muted);font-size:12px;line-height:1.25}
-    .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;margin-top:14px}
-    @media(max-width:930px){.grid{grid-template-columns:1fr}}
-    h2{margin:0 0 10px;font-size:15.5px;letter-spacing:.2px}
-    .small{color:var(--muted);font-size:12.5px;line-height:1.45}
-    .list{margin:0;padding-left:18px;color:var(--muted);line-height:1.6}
+    .kpi:hover{transform: translateY(-2px)}
+    .kpi .lab{font-size:12px; color:var(--muted)}
+    .kpi .val{font-size:20px; font-weight:900; margin-top:4px}
+    .kpi .note{font-size:12px; color:var(--muted); margin-top:6px; line-height:1.35}
+
     .tag{
-      display:inline-flex;align-items:center;gap:8px;
-      padding:8px 10px;border-radius:999px;
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.85);
       border:1px solid var(--line);
-      background:rgba(255,255,255,.04);
-      color:var(--muted);font-size:12px;
+      color:var(--muted);
+      font-size:12px;
+      box-shadow: var(--shadow2);
     }
-    .dot{width:9px;height:9px;border-radius:999px;background:var(--good);box-shadow:0 0 0 4px rgba(124,255,197,.14)}
-    .dot.blue{background:var(--blue);box-shadow:0 0 0 4px rgba(124,167,255,.14)}
-    .dot.warn{background:var(--warn);box-shadow:0 0 0 4px rgba(255,207,124,.14)}
-    .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    @media(max-width:650px){.two{grid-template-columns:1fr}}
+    .dot{width:9px; height:9px; border-radius:99px; background:var(--accent); box-shadow:0 0 0 4px rgba(14,165,233,.15)}
+    .dot.g{background:var(--accent2); box-shadow:0 0 0 4px rgba(34,197,94,.15)}
+    .dot.r{background:var(--accent3); box-shadow:0 0 0 4px rgba(251,113,133,.15)}
+
+    .two{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width: 650px){
+      .two{grid-template-columns:1fr}
+    }
+
     .callout{
-      border:1px dashed rgba(255,255,255,.18);
-      background:rgba(255,255,255,.03);
+      border:1px dashed rgba(12,16,28,.18);
+      background: rgba(255,255,255,.72);
       border-radius:16px;
       padding:12px;
     }
-    .ctaRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
-    .linkBtn{display:inline-block;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
-    footer{color:var(--muted);font-size:12px;text-align:center;padding-top:18px}
-    .toast{
-      position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
-      background:rgba(15,23,48,.92);
+
+    /* =========================
+       HERO PHOTO AREA
+       ========================= */
+    .hero{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:14px;
+      align-items:stretch;
+      margin-top:14px;
+    }
+    @media(max-width:920px){ .hero{grid-template-columns:1fr} }
+
+    .heroBox{
+      background: rgba(255,255,255,.72);
       border:1px solid var(--line);
-      border-radius:999px; padding:10px 12px;
-      box-shadow:var(--shadow);
-      display:none; z-index:20;
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      padding:18px;
+      overflow:hidden;
+
+      transform: translateY(8px);
+      opacity:0;
+      animation: riseIn .55s ease forwards;
+      animation-delay: .03s;
+    }
+
+    .heroArt{
+      border-radius: 16px;
+      border:1px solid var(--line);
+      background:
+        radial-gradient(700px 300px at 20% 15%, rgba(14,165,233,.35), transparent 55%),
+        radial-gradient(700px 300px at 80% 30%, rgba(34,197,94,.28), transparent 55%),
+        radial-gradient(700px 300px at 45% 85%, rgba(251,113,133,.26), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.75));
+      min-height: 220px;
+      box-shadow: var(--shadow2);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .heroArt:before{
+      content:"";
+      position:absolute; inset:-40px;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(2,6,23,.05),
+        rgba(2,6,23,.05) 10px,
+        rgba(255,255,255,.0) 10px,
+        rgba(255,255,255,.0) 22px
+      );
+      transform: rotate(2deg);
+      opacity:.55;
+    }
+
+    .nav{
+      display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;
+    }
+    .nav a{
+      text-decoration:none;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.82);
+      padding:8px 10px;
+      border-radius:999px;
+      color:var(--muted);
+      font-size:12px;
+      box-shadow: var(--shadow2);
+    }
+    .nav a:hover{color:var(--text)}
+
+    /* =========================
+       TOAST
+       ========================= */
+    .toast{
+      position:fixed; left:50%; bottom:18px;
+      transform:translateX(-50%);
+      background: rgba(255,255,255,.95);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:10px 12px;
+      box-shadow: var(--shadow);
+      display:none;
+      z-index:100;
+      color:var(--text);
+      font-size:13px;
+      font-weight:800;
+    }
+
+    footer{
+      text-align:center;
+      padding-top:22px;
+      color:var(--muted);
+      font-size:12px;
     }
   </style>
 </head>
+
 <body>
 <header>
   <div class="wrap">
     <div class="top">
-      <div>
-        <h1 id="brandTitle">Life Systems Studio — Stakeholder Dashboard</h1>
+      <div class="brand">
+        <h1 id="brandTitle">Life Systems Studio <span class="badge">Public Dashboard</span></h1>
         <div class="sub" id="brandSub"></div>
+        <div class="nav" id="nav"></div>
       </div>
-      <div class="pillrow">
+
+      <div class="actions">
         <div class="pill">📅 <b id="asOf">—</b></div>
-        <div class="pill">🔒 <b>Public-safe</b></div>
+        <div class="pill">✨ <b>Brighter build</b></div>
         <button class="btn primary" id="copyPitchBtn">Copy 20-sec Pitch</button>
-        <a class="btn" id="contactBtn" href="#" target="_blank" rel="noopener">Contact</a>
+        <button class="btn good" id="copyUpdateBtn">Copy Update Note</button>
       </div>
     </div>
   </div>
 </header>
 
-<main>
-  <div class="wrap">
+<main class="wrap">
 
-    <section class="card">
-      <h2>📊 Snapshot</h2>
-      <div class="kpis" id="kpis"></div>
-      <div class="small" style="margin-top:10px">
-        This page is a living dashboard. It shows what we do, what we’re building next, and how to work with us — without sharing client private data.
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="heroBox">
+      <h2 style="margin:0 0 10px">Welcome</h2>
+      <div class="small" id="welcomeText"></div>
+      <div style="height:10px"></div>
+      <div class="tag"><span class="dot"></span>Less friction. Better placement.</div>
+      <div style="height:10px"></div>
+      <div class="small">
+        This page is designed to be shared publicly (LinkedIn, Facebook, stakeholders). No client private data.
       </div>
-    </section>
-
-    <div class="grid">
-      <section class="card">
-        <div class="row" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-          <h2>🧭 Mission & Method</h2>
-          <span class="tag"><span class="dot blue"></span>Less friction. Better placement.</span>
-        </div>
-        <p class="small" id="mission"></p>
-
-        <div style="height:10px"></div>
-        <h2>🧰 What we deliver</h2>
-        <ul class="list" id="deliverables"></ul>
-
-        <div style="height:10px"></div>
-        <h2>📦 Offers</h2>
-        <ul class="list" id="offers"></ul>
-      </section>
-
-      <section class="card">
-        <div class="row" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-          <h2>🗺️ Focus</h2>
-          <span class="tag"><span class="dot"></span>Now → Next → Later</span>
-        </div>
-
-        <div class="two">
-          <div>
-            <div class="tag"><span class="dot"></span>Now</div>
-            <ul class="list" id="now"></ul>
-          </div>
-          <div>
-            <div class="tag"><span class="dot warn"></span>Next</div>
-            <ul class="list" id="next"></ul>
-          </div>
-        </div>
-
-        <div style="height:10px"></div>
-        <div>
-          <div class="tag"><span class="dot blue"></span>Later</div>
-          <ul class="list" id="later"></ul>
-        </div>
-
-        <div style="height:12px"></div>
-        <h2>🤝 Collaboration</h2>
-        <div class="callout">
-          <div class="small" id="cta"></div>
-          <div class="ctaRow" id="ctaLinks"></div>
-        </div>
-
-        <div style="height:12px"></div>
-        <h2>🔗 Links</h2>
-        <ul class="list" id="links"></ul>
-      </section>
     </div>
 
-    <footer>© <span id="yr"></span> Life Systems Studio • Built on GitHub Pages</footer>
+    <div class="heroBox" aria-label="Hero image area">
+      <h2 style="margin:0 0 10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        Visual
+        <span class="tag"><span class="dot g"></span>Optional photo area</span>
+      </h2>
+      <div class="heroArt" id="heroArt"></div>
+      <div class="small" style="margin-top:10px">
+        Want a real photo? Upload <b>assets/hero.jpg</b> to this GitHub repo later and it will automatically appear.
+      </div>
+    </div>
+  </section>
+
+  <!-- SNAPSHOT KPIs -->
+  <section class="card" id="snapshot">
+    <h2>📊 Snapshot <span class="tag"><span class="dot g"></span>Proof of work</span></h2>
+    <div class="kpis" id="kpis"></div>
+    <div class="small" style="margin-top:10px" id="snapshotNote"></div>
+  </section>
+
+  <div class="grid">
+    <!-- LEFT -->
+    <section class="card" id="what">
+      <h2>🧭 What we do <span class="tag"><span class="dot"></span>Plain language</span></h2>
+      <div class="small" id="mission"></div>
+
+      <div style="height:12px"></div>
+      <h2>🧰 Deliverables <span class="tag"><span class="dot g"></span>What people receive</span></h2>
+      <ul class="list" id="deliverables"></ul>
+
+      <div style="height:12px"></div>
+      <h2>📦 Offers <span class="tag"><span class="dot r"></span>Ways to engage</span></h2>
+      <ul class="list" id="offers"></ul>
+    </section>
+
+    <!-- RIGHT -->
+    <section class="card" id="roadmap">
+      <h2>🗺️ Roadmap <span class="tag"><span class="dot"></span>Now → Next → Later</span></h2>
+
+      <div class="two">
+        <div>
+          <div class="tag"><span class="dot g"></span>Now</div>
+          <ul class="list" id="now"></ul>
+        </div>
+        <div>
+          <div class="tag"><span class="dot"></span>Next</div>
+          <ul class="list" id="next"></ul>
+        </div>
+      </div>
+
+      <div style="height:10px"></div>
+      <div>
+        <div class="tag"><span class="dot r"></span>Later</div>
+        <ul class="list" id="later"></ul>
+      </div>
+
+      <div style="height:14px"></div>
+      <h2>🤝 Who it’s for</h2>
+      <ul class="list" id="who"></ul>
+    </section>
   </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="card" id="how">
+    <h2>⚙️ How it works <span class="tag"><span class="dot"></span>Simple process</span></h2>
+    <ol class="list" id="howSteps"></ol>
+    <div class="callout" style="margin-top:12px">
+      <div class="small" id="noteBlock"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="card" id="faq">
+    <h2>❓ FAQ <span class="tag"><span class="dot g"></span>Public-safe</span></h2>
+    <div id="faqList"></div>
+  </section>
+
+  <footer>© <span id="yr"></span> Life Systems Studio • Hosted on GitHub Pages • No tracking • No private data</footer>
 </main>
 
 <div class="toast" id="toast">Copied.</div>
 
 <script>
-  // =============================
-  // EDIT ONLY THIS CONFIG SECTION
-  // =============================
+  /* =========================================
+     EDIT ONLY THIS CONFIG
+     (Everything else is layout/behavior)
+     ========================================= */
   const CFG = {
-    title: "Life Systems Studio — Dashboard",
-    subtitle: "A public snapshot of what we build, what we’re focused on, and how partners can engage.",
+    title: "Life Systems Studio",
+    subtitle: "A public, shareable proof-of-work dashboard: mission, roadmap, and a stakeholder-friendly snapshot.",
     asOf: new Date().toISOString().slice(0,10),
 
-    // KPI tiles (edit anytime)
+    welcomeText:
+      "We build lightweight systems for people (and small teams) who want structure that actually holds. Think: clarity maps, tiny dashboards, and step-by-step resets that reduce friction.",
+
+    snapshotNote:
+      "Tip: These numbers can be small or even ‘Pilot phase’. The key is that they’re honest and updated periodically.",
+
     kpis: [
-      { label: "Public tools shipped", value: "1", note: "This dashboard is the first." },
-      { label: "Workshops hosted", value: "0", note: "Launching weekly sessions soon." },
-      { label: "Templates in library", value: "3", note: "Intake, reset, and follow-up." },
-      { label: "Partners / referrals", value: "0", note: "Open for pilots + collaborations." }
+      { label: "Public tools shipped", value: "1", note: "This dashboard is tool #1." },
+      { label: "Templates in library", value: "3", note: "Intake, reset, follow-up." },
+      { label: "Workshops delivered", value: "0", note: "Launching weekly cadence." },
+      { label: "Partner pilots", value: "Open", note: "Seeking a first pilot." }
     ],
 
     mission:
-      "Life Systems Studio helps individuals (and small teams) rebuild structure after a long life of struggle. We want to keep reducing friction and assist our communities in placing the next piece.",
+      "Life Systems Studio helps people rebuild structure after chaos by reducing friction and placing the next right piece—one step at a time.",
 
     deliverables: [
-      "Clarity mapping: priorities, loops, bottlenecks, and ‘open tabs’",
-      "Lightweight dashboards + templates (simple, reusable, practical)",
-      "Workshop insight sheet + action plan (clear next steps)",
-      "Optional follow-up cadence for accountability"
+      "Clarity map (priorities, open loops, bottlenecks)",
+      "Simple dashboards + templates (easy to reuse)",
+      "Workshop insight sheet + action plan",
+      "Optional weekly cadence for momentum"
     ],
 
     offers: [
-      "Free group workshops (weekly resets)",
+      "Free group workshops (community resets)",
       "1:1 Systems Session (single deep reset)",
-      "Ongoing support (weekly cadence, small adjustments, momentum)"
+      "Ongoing support (weekly tune-ups)"
     ],
 
-    focus: {
-      now: ["Publish 3 public tools", "Run weekly workshops", "Standardize the client portfolio pack"],
-      next: ["Build referral flywheel", "Create a partner pilot package", "Case-study + outcomes format"],
-      later: ["Course library", "Community cohorts", "Tool gallery with downloads"]
+    roadmap: {
+      now: [
+        "Publish 3 public tools",
+        "Run weekly workshops",
+        "Standardize client portfolio pack"
+      ],
+      next: [
+        "Partner pilot package",
+        "Outcomes + case study format",
+        "Referral loop + onboarding flow"
+      ],
+      later: [
+        "Course library",
+        "Community cohorts",
+        "Public tool gallery + downloads"
+      ]
     },
 
-    // Collaboration / CTA
-    cta:
-      "If you’re a community org, counselor, coach, employer, or connector: we can run a pilot workshop or provide a simple ‘systems reset’ package for your people.",
-
-    // Big buttons under Collaboration (optional)
-    ctaButtons: [
-      { label: "Website", url: "https://lifesystemsstudios.carrd.co" },
-      { label: "Email", url: "TBD" }
+    whoItsFor: [
+      "People rebuilding structure after chaos",
+      "Small teams needing clarity + execution rhythm",
+      "Community orgs, coaches, counselors, and connectors",
+      "Stakeholders who want a simple proof-of-work view"
     ],
 
-    // Links list
-    links: [
-      { label: "Website", url: "https://lifesystemsstudios.carrd.co" },
-      { label: "Contact email", url: "mailto:hello@lifesystemsstudio.com" }
+    howSteps: [
+      "Quick intake (what’s currently chaotic, what’s urgent, what’s stuck)",
+      "Map the friction: identify bottlenecks and ‘open tabs’",
+      "Choose the smallest next piece that creates momentum",
+      "Drop in a simple dashboard/template to hold the system",
+      "Follow-up with a short action plan (and optional cadence)"
     ],
 
-    // Header Contact button
-    contactUrl: "mailto:@lifesystemsstudio.com",
+    noteBlock:
+      "Everything on this page is designed to be public-safe. No personal client details, no private documents. Just a clear snapshot of what we’re building.",
 
-    // The 20-second pitch used by the Copy button
-    pitch:
-      "Life Systems Studio helps people rebuild structure after chaos. We reduce friction with simple dashboards, templates, and reset sessions—so clients can place the next right piece and keep momentum."
+    faq: [
+      { q: "Is this a real company dashboard or a demo?", a: "It’s real and intentionally lightweight—built to be shared publicly as proof-of-work." },
+      { q: "Do you store user data here?", a: "No. This page has no tracking, logins, or data collection." },
+      { q: "Can this dashboard evolve over time?", a: "Yes—this is a living page. Updating the KPI numbers and roadmap keeps it credible." },
+      { q: "What makes LSS different?", a: "We bias toward simple systems that hold under stress—less friction, better placement." }
+    ],
+
+    pitch20s:
+      "Life Systems Studio helps people rebuild structure after chaos. We reduce friction with simple dashboards, templates, and reset sessions—so the next right piece gets placed and momentum returns.",
+
+    updateNote:
+      "Update: LSS public dashboard refreshed. Roadmap and snapshot updated. Building in public—more tools coming."
   };
 
-  // =============================
-  // RENDER
-  // =============================
-  const $ = (id) => document.getElementById(id);
+  /* ======================
+     RENDER
+     ====================== */
+  const $ = (id)=>document.getElementById(id);
 
-  $("brandTitle").textContent = CFG.title;
+  $("brandTitle").innerHTML = `${escapeHtml(CFG.title)} <span class="badge">Public Dashboard</span>`;
   $("brandSub").textContent = CFG.subtitle;
   $("asOf").textContent = CFG.asOf;
-  $("contactBtn").href = CFG.contactUrl;
+  $("welcomeText").textContent = CFG.welcomeText;
+  $("snapshotNote").textContent = CFG.snapshotNote;
+  $("mission").textContent = CFG.mission;
+
+  // nav anchors (adds scroll + makes long page feel intentional)
+  const navItems = [
+    ["Top", "#top"],
+    ["Snapshot", "#snapshot"],
+    ["What we do", "#what"],
+    ["Roadmap", "#roadmap"],
+    ["How it works", "#how"],
+    ["FAQ", "#faq"]
+  ];
+  const nav = $("nav");
+  nav.innerHTML = "";
+  navItems.forEach(([label, href])=>{
+    const a = document.createElement("a");
+    a.href = href;
+    a.textContent = label;
+    nav.appendChild(a);
+  });
 
   // KPIs
   const kpis = $("kpis");
   kpis.innerHTML = "";
-  CFG.kpis.forEach(k => {
+  CFG.kpis.forEach(k=>{
     const div = document.createElement("div");
     div.className = "kpi";
-    div.innerHTML = `<div class="lab">${escapeHtml(k.label)}</div>
-                     <div class="val">${escapeHtml(String(k.value))}</div>
-                     <div class="note">${escapeHtml(k.note || "")}</div>`;
+    div.innerHTML = `
+      <div class="lab">${escapeHtml(k.label)}</div>
+      <div class="val">${escapeHtml(String(k.value))}</div>
+      <div class="note">${escapeHtml(k.note || "")}</div>
+    `;
     kpis.appendChild(div);
   });
 
-  $("mission").textContent = CFG.mission;
-
   renderList("deliverables", CFG.deliverables);
   renderList("offers", CFG.offers);
-  renderList("now", CFG.focus.now);
-  renderList("next", CFG.focus.next);
-  renderList("later", CFG.focus.later);
 
-  $("cta").textContent = CFG.cta;
+  renderList("now", CFG.roadmap.now);
+  renderList("next", CFG.roadmap.next);
+  renderList("later", CFG.roadmap.later);
 
-  const ctaLinks = $("ctaLinks");
-  ctaLinks.innerHTML = "";
-  (CFG.ctaButtons || []).forEach(b => {
-    const a = document.createElement("a");
-    a.className = "linkBtn";
-    a.href = b.url;
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.textContent = b.label;
-    ctaLinks.appendChild(a);
-  });
+  renderList("who", CFG.whoItsFor);
 
-  const links = $("links");
-  links.innerHTML = "";
-  (CFG.links || []).forEach(l => {
+  // How steps (ordered list)
+  const how = $("howSteps");
+  how.innerHTML = "";
+  CFG.howSteps.forEach(step=>{
     const li = document.createElement("li");
-    const a = document.createElement("a");
-    a.href = l.url;
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.textContent = l.label;
-    li.appendChild(a);
-    links.appendChild(li);
+    li.textContent = step;
+    how.appendChild(li);
   });
+
+  $("noteBlock").textContent = CFG.noteBlock;
+
+  // FAQ
+  const faq = $("faqList");
+  faq.innerHTML = "";
+  CFG.faq.forEach(item=>{
+    const box = document.createElement("div");
+    box.className = "callout";
+    box.style.marginTop = "10px";
+    box.innerHTML = `
+      <div style="font-weight:900;margin-bottom:6px;">${escapeHtml(item.q)}</div>
+      <div class="small">${escapeHtml(item.a)}</div>
+    `;
+    faq.appendChild(box);
+  });
+
+  // Optional hero photo: if you upload assets/hero.jpg, it will appear
+  // (No crash if missing.)
+  const img = new Image();
+  img.onload = () => {
+    const art = $("heroArt");
+    art.style.background = `url("assets/hero.jpg") center/cover no-repeat`;
+  };
+  img.src = "assets/hero.jpg";
 
   $("yr").textContent = new Date().getFullYear();
 
-  // Copy pitch
-  $("copyPitchBtn").addEventListener("click", async () => {
-    try{
-      await navigator.clipboard.writeText(CFG.pitch);
-      toast("Pitch copied.");
-    }catch(e){
-      // fallback
-      const ta=document.createElement("textarea");
-      ta.value=CFG.pitch; document.body.appendChild(ta);
-      ta.select(); document.execCommand("copy");
-      document.body.removeChild(ta);
-      toast("Pitch copied.");
-    }
-  });
+  // Copy buttons
+  $("copyPitchBtn").addEventListener("click", ()=>copyText(CFG.pitch20s, "Pitch copied."));
+  $("copyUpdateBtn").addEventListener("click", ()=>copyText(CFG.updateNote, "Update note copied."));
 
   function renderList(id, arr){
-    const el = $(id); el.innerHTML = "";
-    (arr || []).forEach(x => {
+    const el = $(id);
+    el.innerHTML = "";
+    (arr || []).forEach(x=>{
       const li = document.createElement("li");
       li.textContent = x;
       el.appendChild(li);
     });
   }
 
+  function copyText(text, msg){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(()=>toast(msg)).catch(()=>fallbackCopy(text,msg));
+    }else{
+      fallbackCopy(text,msg);
+    }
+  }
+  function fallbackCopy(text,msg){
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    toast(msg);
+  }
   function toast(msg){
-    const t=$("toast");
-    t.textContent=msg;
-    t.style.display="block";
+    const t = $("toast");
+    t.textContent = msg;
+    t.style.display = "block";
     clearTimeout(window.__t);
-    window.__t=setTimeout(()=>t.style.display="none", 1400);
+    window.__t = setTimeout(()=>t.style.display="none", 1400);
   }
 
   function escapeHtml(s){
-    return s.replace(/[&<>"']/g, (c)=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    return String(s).replace(/[&<>"']/g, (c)=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   }
 </script>
 </body>
 </html>
-
