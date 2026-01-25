@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Life Systems Studio — Stakeholder Dashboard</title>
+  <style>
+    :root{--bg:#0b1020;--card:#121a33;--text:#eef1ff;--muted:#b8c0ff;--line:rgba(255,255,255,.10);--shadow:0 12px 35px rgba(0,0,0,.35);--r:18px}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#070a14 70%);color:var(--text)}
+    .wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+    header{position:sticky;top:0;background:rgba(11,16,32,.75);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+    header .wrap{padding:16px}
+    h1{margin:0;font-size:22px} .sub{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.35}
+    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:14px}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
+    .card h2{margin:0 0 10px;font-size:15px}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    @media(max-width:700px){.kpis{grid-template-columns:1fr}}
+    .kpi{background:rgba(7,10,20,.35);border:1px solid var(--line);border-radius:16px;padding:12px}
+    .kpi .lab{color:var(--muted);font-size:12px}
+    .kpi .val{font-size:18px;font-weight:800;margin-top:4px}
+    .list{margin:0;padding-left:18px;color:var(--muted);line-height:1.5}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    a{color:var(--text);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+    .tag{display:inline-flex;align-items:center;padding:8px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);font-size:12px}
+    .btn{display:inline-block;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+    footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 0 0}
+    .small{color:var(--muted);font-size:12px;line-height:1.4}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(max-width:700px){.two{grid-template-columns:1fr}}
+    .field{width:100%;border:1px solid var(--line);background:rgba(7,10,20,.35);color:var(--text);border-radius:14px;padding:12px}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div>
+        <h1>Life Systems Studio — Stakeholder Dashboard</h1>
+        <div class="sub">A simple public snapshot of what we build, what we’re focused on, and how to work with us.</div>
+      </div>
+      <div class="tag" id="asOf">As of: —</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- KPIs -->
+  <section class="card">
+    <h2>📊 Snapshot</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="lab">Active clients</div><div class="val" id="kpiClients">0</div></div>
+      <div class="kpi"><div class="lab">Workshops hosted</div><div class="val" id="kpiWorkshops">0</div></div>
+      <div class="kpi"><div class="lab">Tools/templates published</div><div class="val" id="kpiTools">0</div></div>
+    </div>
+    <div class="small" style="margin-top:10px">These numbers are editable in the config at the bottom of this file. Keep them honest + simple.</div>
+  </section>
+
+  <div class="grid">
+    <!-- Left -->
+    <section class="card">
+      <h2>🧭 Mission</h2>
+      <p class="small" id="mission"></p>
+
+      <h2 style="margin-top:14px">🧩 What we deliver</h2>
+      <ul class="list" id="deliverables"></ul>
+
+      <h2 style="margin-top:14px">🧠 Offers</h2>
+      <ul class="list" id="offers"></ul>
+    </section>
+
+    <!-- Right -->
+    <section class="card">
+      <h2>🗺️ Focus</h2>
+      <div class="two">
+        <div>
+          <div class="tag">Now</div>
+          <ul class="list" id="now"></ul>
+        </div>
+        <div>
+          <div class="tag">Next</div>
+          <ul class="list" id="next"></ul>
+        </div>
+      </div>
+      <div style="height:10px"></div>
+      <div>
+        <div class="tag">Later</div>
+        <ul class="list" id="later"></ul>
+      </div>
+
+      <h2 style="margin-top:14px">🤝 How to work with us</h2>
+      <p class="small" id="cta"></p>
+      <a class="btn" id="ctaLink" href="#" target="_blank" rel="noopener">Open intake / contact</a>
+
+      <h2 style="margin-top:14px">🔗 Links</h2>
+      <ul class="list" id="links"></ul>
+    </section>
+  </div>
+
+  <footer>© <span id="yr"></span> Life Systems Studio • Built as a public dashboard (no tracking, no private data)</footer>
+</main>
+
+<script>
+  // ====== EDIT THIS CONFIG ONLY ======
+  const CFG = {
+    asOf: "2026-01-25",
+    kpis: { clients: 0, workshops: 0, tools: 0 },
+    mission: "Life Systems Studio helps people (and small teams) rebuild structure after chaos — reducing friction and placing the next right piece, one step at a time.",
+    deliverables: [
+      "Clarity mapping (priorities, loops, and bottlenecks)",
+      "Simple dashboards + templates (lightweight, reusable)",
+      "Weekly reset sessions + follow-up action plans"
+    ],
+    offers: [
+      "Free workshops (group resets)",
+      "1:1 Systems Session (single session)",
+      "Ongoing support (weekly cadence)"
+    ],
+    focus: {
+      now: ["Publish 3 public tools", "Run weekly workshops", "Standardize client portfolio pack"],
+      next: ["Build referral flywheel", "Launch partner package for orgs", "Case-study templates"],
+      later: ["Course library", "Community groups", "Tool marketplace"]
+    },
+    cta: "Want to collaborate, refer a client, or explore a pilot? Use the link below.",
+    ctaLink: { label: "Open intake / contact", url: "https://lifesystemsstudios.carrd.co" },
+    links: [
+      { label: "Website", url: "https://lifesystemsstudios.carrd.co" },
+      { label: "Email", url: "mailto:hello@lifesystemsstudio.com" }
+    ]
+  };
+  // ====== RENDER ======
+  const $ = (id)=>document.getElementById(id);
+  $("asOf").textContent = `As of: ${CFG.asOf}`;
+  $("kpiClients").textContent = CFG.kpis.clients;
+  $("kpiWorkshops").textContent = CFG.kpis.workshops;
+  $("kpiTools").textContent = CFG.kpis.tools;
+  $("mission").textContent = CFG.mission;
+
+  const ul = (id, arr)=>{ const el=$(id); el.innerHTML=""; arr.forEach(x=>{const li=document.createElement("li"); li.textContent=x; el.appendChild(li);});};
+  ul("deliverables", CFG.deliverables);
+  ul("offers", CFG.offers);
+  ul("now", CFG.focus.now);
+  ul("next", CFG.focus.next);
+  ul("later", CFG.focus.later);
+
+  $("cta").textContent = CFG.cta;
+  $("ctaLink").textContent = CFG.ctaLink.label;
+  $("ctaLink").href = CFG.ctaLink.url;
+
+  const links = $("links"); links.innerHTML="";
+  CFG.links.forEach(l=>{
+    const li=document.createElement("li");
+    const a=document.createElement("a"); a.href=l.url; a.textContent=l.label; a.target="_blank"; a.rel="noopener";
+    li.appendChild(a); links.appendChild(li);
+  });
+
+  $("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
