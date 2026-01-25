@@ -389,6 +389,8 @@
   const CFG = {
     title: "Life Systems Studio",
     subtitle: "A public proof-of-work dashboard: what we do, what we’re building, and a clear stakeholder snapshot (no private data).",
+    joinMessage: "This is the current LSS project. If you'd like to join or follow along, message us on Facebook.",
+
 
     // Tick 1: countdown target (April 1st)
     countdownTargetISO: "2026-04-01T00:00:00",
@@ -477,6 +479,12 @@
      ========= */
   $("brandTitle").innerHTML = `${esc(CFG.title)} <span class="badge">Public Dashboard</span>`;
   $("brandSub").textContent = CFG.subtitle;
+  const joinEl = document.createElement("div");
+joinEl.className = "small";
+joinEl.style.marginTop = "8px";
+joinEl.innerHTML = `${CFG.joinMessage} <a href="https://facebook.com/elysianshine24" target="_blank" style="color:var(--accent); font-weight:700;">Message us →</a>`;
+document.querySelector(".brand").appendChild(joinEl);
+
   $("tickerNote").textContent = CFG.tickerNote;
   $("asOf").textContent = CFG.asOf;
 
@@ -565,7 +573,7 @@
     const projected = CFG.baseSatisfied * (CFG.growthFactor * dRem);
 
     // keep readable: big numbers get commas
-    $("satisfied").textContent = `${Math.round(projected).toLocaleString()} (d=${dRem})`;
+    $("satisfied").textContent = `${Math.round(projected).toLocaleString()} `;
   }
 
   tick();
@@ -573,4 +581,5 @@
 </script>
 </body>
 </html>
+
 
