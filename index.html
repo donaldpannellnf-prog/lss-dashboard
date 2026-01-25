@@ -396,7 +396,7 @@
     // Tick 2: projection to end of March
     // Projection = baseSatisfied * (growthFactor ** daysRemainingToEndOfMarch)
     baseSatisfied: 3,
-    growthFactor: 2.387,
+    growthFactor: .005,
 
     tickerNote: "Countdown runs to April 1st. The projection uses days remaining until March 31st.",
 
@@ -562,7 +562,7 @@
     // Projection to end of March
     const marchEnd = endOfMarchLocal(now);
     const dRem = daysRemainingCeil(now, marchEnd);
-    const projected = CFG.baseSatisfied * Math.pow(CFG.growthFactor, dRem);
+    const projected = CFG.baseSatisfied * (CFG.growthFactor * dRem);
 
     // keep readable: big numbers get commas
     $("satisfied").textContent = `${Math.round(projected).toLocaleString()} (d=${dRem})`;
@@ -573,3 +573,4 @@
 </script>
 </body>
 </html>
+
