@@ -11,7 +11,7 @@
       --bg2:#eef6ff;
       --bg3:#fff7f0;
 
-      --card:#ffffffcc;
+      --card:rgba(255,255,255,.90);
       --line:rgba(12,16,28,.10);
 
       --text:#0f172a;
@@ -36,11 +36,7 @@
       margin:0;
       font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
       color:var(--text);
-      background:
-        radial-gradient(1200px 700px at 15% 0%, rgba(14,165,233,.20), transparent 60%),
-        radial-gradient(1000px 650px at 85% 10%, rgba(34,197,94,.14), transparent 55%),
-        radial-gradient(900px 650px at 50% 95%, rgba(251,113,133,.14), transparent 55%),
-        linear-gradient(180deg,var(--bg1),var(--bg2) 50%, var(--bg3));
+      background:#f8fafc;
       min-height:100vh;
     }
 
@@ -50,10 +46,9 @@
       position:fixed;
       inset:-40px;
       background:
-        linear-gradient(180deg, rgba(246,248,255,.78), rgba(238,246,255,.76) 45%, rgba(255,247,240,.80)),
         url("assets/images/puzzleLSS.jpg") center/cover no-repeat;
-      filter: saturate(1.05) contrast(1.02);
-      opacity:.18;               /* aesthetic strength */
+      filter: saturate(1.45) contrast(1.12);
+      opacity:.6;               /* energetic but readable */
       pointer-events:none;
       z-index:-2;
     }
@@ -62,9 +57,11 @@
       position:fixed;
       inset:0;
       background:
-        radial-gradient(900px 600px at 20% 10%, rgba(14,165,233,.18), transparent 55%),
-        radial-gradient(900px 600px at 80% 15%, rgba(34,197,94,.12), transparent 55%),
-        radial-gradient(900px 600px at 50% 90%, rgba(251,113,133,.10), transparent 55%);
+        linear-gradient(180deg, rgba(248,250,252,.82), rgba(248,250,252,.88) 45%, rgba(248,250,252,.92)),
+        radial-gradient(900px 600px at 20% 10%, rgba(14,165,233,.20), transparent 60%),
+        radial-gradient(900px 600px at 80% 15%, rgba(34,197,94,.16), transparent 60%),
+        radial-gradient(900px 600px at 50% 90%, rgba(251,113,133,.14), transparent 60%);
+      backdrop-filter: blur(6px);
       pointer-events:none;
       z-index:-1;
     }
@@ -72,9 +69,10 @@
     .wrap{max-width:1100px;margin:0 auto;padding:22px 16px 56px}
 
     header{
-      position:sticky; top:0; z-index:50;
-      background: rgba(255,255,255,.75);
-      backdrop-filter: blur(10px);
+      position:relative;
+      z-index:20;
+      background: rgba(255,255,255,.78);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
 
@@ -93,7 +91,7 @@
 
     .brand h1{
       margin:0;
-      font-size:24px;
+      font-size:26px;
       letter-spacing:.2px;
       display:inline-flex;
       align-items:center;
@@ -106,20 +104,53 @@
       display:inline-flex;
       align-items:center;
       justify-content:center;
-      padding:4px;
+      padding:6px;
       border-radius:999px;
       background:rgba(255,255,255,.78);
       border:1px solid rgba(15,23,42,.08);
       box-shadow: 0 6px 16px rgba(15,23,42,.12);
     }
+    .logoLink{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+    }
     .logo{
-      width:28px;
-      height:28px;
+      width:64px;
+      height:64px;
       border-radius:999px;
       object-fit:cover;
       display:block;
       filter:saturate(1.05) contrast(1.05);
     }
+
+    .brandLinks{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      margin-top:10px;
+      flex-wrap:wrap;
+    }
+    .linkPill{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.88);
+      border:1px solid var(--line);
+      color:var(--text);
+      text-decoration:none;
+      font-size:12.5px;
+      font-weight:700;
+      box-shadow: var(--shadow2);
+    }
+    .linkPill span{
+      width:8px;height:8px;border-radius:999px;background:var(--accentMuted);
+    }
+    .linkPill.fb span{background:var(--accentMuted3);}
 
     .badge{
       display:inline-flex;
@@ -244,7 +275,7 @@
     }
 
     .panel{
-      background: rgba(255,255,255,.86);
+      background: rgba(255,255,255,.92);
       border:1px solid var(--line);
       border-radius:16px;
       padding:14px;
@@ -327,6 +358,36 @@
       font-size:12px;
     }
 
+    .founderGrid{
+      display:grid;
+      grid-template-columns: minmax(200px, 240px) 1fr;
+      gap:16px;
+      align-items:start;
+    }
+    @media (max-width: 720px){
+      .founderGrid{grid-template-columns:1fr}
+    }
+    .founderImage{
+      width:100%;
+      max-width:240px;
+      border-radius:16px;
+      box-shadow: 0 10px 24px rgba(15,23,42,.18);
+      object-fit:cover;
+      display:block;
+      margin:0 auto;
+    }
+    .founderName{
+      font-size:18px;
+      font-weight:800;
+      margin:0 0 8px;
+    }
+    .founderBio{
+      color:var(--muted);
+      line-height:1.6;
+      margin:0 0 12px;
+      white-space:pre-line;
+    }
+
     /* subtle, clean animation */
     body.js-enabled .reveal{
       opacity:0;
@@ -353,10 +414,16 @@
     <div class="top">
       <div class="brand">
         <h1 id="brandTitle">
-          <span class="logoWrap"><img class="logo" src="assets/images/LSSlogo.jpg" alt="Life Systems Studio logo"></span>
+          <a class="logoLink" href="https://www.linkedin.com/in/donaldpannelljr/" target="_blank" rel="noopener">
+            <span class="logoWrap"><img class="logo" src="assets/images/LSSlogo.jpg" alt="Life Systems Studio logo"></span>
+          </a>
           Life Systems Studio <span class="badge">Public Dashboard</span>
         </h1>
         <div class="sub" id="brandSub"></div>
+        <div class="brandLinks" id="brandLinks">
+          <a class="linkPill" href="https://www.linkedin.com/in/donaldpannelljr/" target="_blank" rel="noopener"><span></span>LinkedIn</a>
+          <a class="linkPill fb" href="https://www.facebook.com/elysianshine24" target="_blank" rel="noopener"><span></span>Facebook</a>
+        </div>
 
         <!-- tickers centered under title -->
         <div class="tickerRow">
@@ -440,6 +507,20 @@
       </div>
     </section>
 
+    <section class="card reveal">
+      <h2>Founder Bio</h2>
+      <div class="founderGrid">
+        <div>
+          <img class="founderImage" id="founderImage" src="assets/images/DonLSSsmileposter.jpg" alt="Founder portrait">
+        </div>
+        <div>
+          <div class="founderName" id="founderName"></div>
+          <div class="founderBio" id="founderBio"></div>
+          <div class="brandLinks" id="founderLinks"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="card">
       <h2>FAQ</h2>
       <div class="small muted">Click a question to expand. No data is saved.</div>
@@ -464,6 +545,15 @@
     title: "Life Systems Studio",
     subtitle: "A public proof-of-work dashboard: what we do, what we’re building, and a clear stakeholder snapshot (no private data).",
     joinMessage: "For stakeholder inquiries, request the public briefing packet.",
+    socialLinks: {
+      linkedin: "https://www.linkedin.com/in/donaldpannelljr/",
+      facebook: "https://www.facebook.com/elysianshine24"
+    },
+    founder: {
+      name: "Donny",
+      image: "assets/images/DonLSSsmileposter.jpg",
+      bio: "Business Operations–focused professional with experience in process improvement, workflow analysis, compliance support, and systems optimization in regulated environments.\n\nI work at the intersection of operations, systems, and human behavior — focusing on how real work gets done under constraint."
+    },
 
 
     // Tick 1: project timing (Jan 25 @ 8pm PT + 93 hours)
@@ -571,12 +661,33 @@
     const el=$(id); el.innerHTML="";
     (arr||[]).forEach(x=>{const li=document.createElement("li"); li.textContent=x; el.appendChild(li);});
   }
+  function renderLinks(id, links){
+    const el = $(id);
+    if (!el) return;
+    el.innerHTML = "";
+    const items = [
+      { label: "LinkedIn", href: links.linkedin, cls: "" },
+      { label: "Facebook", href: links.facebook, cls: "fb" }
+    ];
+    items.forEach(item => {
+      if (!item.href) return;
+      const a = document.createElement("a");
+      a.className = `linkPill ${item.cls}`.trim();
+      a.href = item.href;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.innerHTML = `<span></span>${esc(item.label)}`;
+      el.appendChild(a);
+    });
+  }
 
   /* =========
      SET TEXT
      ========= */
   $("brandTitle").innerHTML = `
-    <span class="logoWrap"><img class="logo" src="assets/images/LSSlogo.jpg" alt="Life Systems Studio logo"></span>
+    <a class="logoLink" href="${esc(CFG.socialLinks.linkedin)}" target="_blank" rel="noopener">
+      <span class="logoWrap"><img class="logo" src="assets/images/LSSlogo.jpg" alt="Life Systems Studio logo"></span>
+    </a>
     ${esc(CFG.title)} <span class="badge">Public Dashboard</span>
   `;
   $("brandSub").textContent = CFG.subtitle;
@@ -585,6 +696,7 @@
   joinEl.style.marginTop = "8px";
   joinEl.textContent = CFG.joinMessage;
   document.querySelector(".brand").appendChild(joinEl);
+  renderLinks("brandLinks", CFG.socialLinks);
 
   $("tickerNote").textContent = CFG.tickerNote;
   $("asOf").textContent = CFG.asOf;
@@ -594,6 +706,12 @@
   $("howIntro").textContent = CFG.howIntro;
   $("yr").textContent = new Date().getFullYear();
   $("caseStudiesIntro").textContent = CFG.caseStudiesIntro;
+  $("founderName").textContent = CFG.founder.name;
+  $("founderBio").textContent = CFG.founder.bio;
+  const founderImg = $("founderImage");
+  founderImg.src = CFG.founder.image;
+  founderImg.alt = `${CFG.founder.name} portrait`;
+  renderLinks("founderLinks", CFG.socialLinks);
 
   // KPIs
   const kpisEl = $("kpis");
