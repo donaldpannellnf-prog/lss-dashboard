@@ -378,6 +378,12 @@
       <div class="listWrap" id="faq"></div>
     </section>
 
+    <section class="card">
+      <h2>Case Studies</h2>
+      <div class="small" id="caseStudiesIntro"></div>
+      <div class="listWrap" id="caseStudies"></div>
+    </section>
+
     <footer>© <span id="yr"></span> Life Systems Studio • Hosted on GitHub Pages</footer>
   </div>
 </main>
@@ -461,6 +467,28 @@
       { q: "Do you track visitors or collect data?", a: "No. No logins, no analytics, no data collection." },
       { q: "What makes LSS different?", a: "We bias toward simple systems that hold under stress—less friction, better placement." },
       { q: "Can this evolve over time?", a: "Yes—update KPIs and roadmap occasionally to keep it credible." }
+    ],
+
+    caseStudiesIntro: "Short, anonymized snapshots that show outcomes without exposing client details.",
+    caseStudies: [
+      {
+        title: "Community reset sprint",
+        focus: "Rebuilt weekly cadence for a volunteer team in two sessions.",
+        outcomes: [
+          "Clarified top 3 priorities and decision owners",
+          "Replaced 12 open loops with a single tracker",
+          "Established a 30-minute weekly reset ritual"
+        ]
+      },
+      {
+        title: "Solo founder stabilization",
+        focus: "Reduced operational overload with a simple dashboard + templates.",
+        outcomes: [
+          "Cut daily task triage from 2 hours to 30 minutes",
+          "Introduced a 3-step intake flow for new requests",
+          "Created a reusable weekly planning template"
+        ]
+      }
     ]
   };
 
@@ -492,6 +520,7 @@ document.querySelector(".brand").appendChild(joinEl);
   $("mission").textContent = CFG.mission;
   $("howIntro").textContent = CFG.howIntro;
   $("yr").textContent = new Date().getFullYear();
+  $("caseStudiesIntro").textContent = CFG.caseStudiesIntro;
 
   // KPIs
   const kpisEl = $("kpis");
@@ -529,6 +558,28 @@ document.querySelector(".brand").appendChild(joinEl);
       </div>
       <div class="small" style="text-align:left">${esc(item.a)}</div>`;
     faqEl.appendChild(box);
+  });
+
+  // Case studies
+  const caseStudiesEl = $("caseStudies");
+  caseStudiesEl.innerHTML = "";
+  CFG.caseStudies.forEach(item=>{
+    const box = document.createElement("div");
+    box.className = "panel";
+    box.innerHTML = `
+      <div class="panelTitle" style="justify-content:flex-start; font-weight:900;">
+        <span class="dot g"></span>${esc(item.title)}
+      </div>
+      <div class="small" style="text-align:left; margin-bottom:8px;">${esc(item.focus)}</div>
+    `;
+    const list = document.createElement("ul");
+    item.outcomes.forEach(outcome=>{
+      const li = document.createElement("li");
+      li.textContent = outcome;
+      list.appendChild(li);
+    });
+    box.appendChild(list);
+    caseStudiesEl.appendChild(box);
   });
 
   /* ======================
