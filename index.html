@@ -20,6 +20,9 @@
       --accent:#0ea5e9;   /* sky */
       --accent2:#22c55e;  /* green */
       --accent3:#fb7185;  /* rose */
+      --accentMuted: rgba(14,165,233,.65);
+      --accentMuted2: rgba(34,197,94,.65);
+      --accentMuted3: rgba(251,113,133,.60);
 
       --shadow: 0 14px 40px rgba(2, 6, 23, .08);
       --shadow2: 0 10px 26px rgba(2, 6, 23, .06);
@@ -144,12 +147,13 @@
     }
     .pill b{color:var(--text)}
     .dot{
-      width:9px;height:9px;border-radius:999px;
-      background:var(--accent);
-      box-shadow:0 0 0 4px rgba(14,165,233,.15);
+      width:8px;height:8px;border-radius:999px;
+      background:var(--accentMuted);
+      border:1px solid rgba(15,23,42,.12);
+      box-shadow: 0 1px 2px rgba(15,23,42,.08);
     }
-    .dot.g{background:var(--accent2);box-shadow:0 0 0 4px rgba(34,197,94,.15);}
-    .dot.r{background:var(--accent3);box-shadow:0 0 0 4px rgba(251,113,133,.15);}
+    .dot.g{background:var(--accentMuted2);}
+    .dot.r{background:var(--accentMuted3);}
 
     main{
       padding-top:14px;
@@ -275,10 +279,21 @@
     }
 
     /* subtle, clean animation */
-    .card{ animation: riseIn .45s ease both; }
-    @keyframes riseIn{
-      from{opacity:0; transform: translateY(8px)}
-      to{opacity:1; transform: translateY(0)}
+    body.js-enabled .reveal{
+      opacity:0;
+      transform: translateY(10px);
+      transition: opacity .45s ease, transform .45s ease;
+    }
+    body.js-enabled .reveal.is-visible{
+      opacity:1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce){
+      body.js-enabled .reveal{
+        opacity:1;
+        transform:none;
+        transition:none;
+      }
     }
   </style>
 </head>
@@ -320,13 +335,13 @@
 <main class="wrap">
   <div class="stack">
 
-    <section class="card">
+    <section class="card reveal">
       <h2>Snapshot</h2>
       <div class="small" id="snapshotNote"></div>
       <div class="kpis" id="kpis"></div>
     </section>
 
-    <section class="card">
+    <section class="card reveal">
       <h2>What LSS Does</h2>
       <div class="small" id="mission"></div>
 
@@ -343,7 +358,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card reveal">
       <h2>Roadmap</h2>
       <div class="small">A simple Now → Next → Later view stakeholders can understand quickly.</div>
 
@@ -365,7 +380,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card reveal">
       <h2>How It Works</h2>
       <div class="small" id="howIntro"></div>
       <div class="panel" style="margin-top:14px;">
@@ -373,7 +388,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card reveal">
       <h2>FAQ</h2>
       <div class="listWrap" id="faq"></div>
     </section>
@@ -389,7 +404,7 @@
   const CFG = {
     title: "Life Systems Studio",
     subtitle: "A public proof-of-work dashboard: what we do, what we’re building, and a clear stakeholder snapshot (no private data).",
-    joinMessage: "This is the current LSS project. If you'd like to join or follow along, message us on Facebook.",
+    joinMessage: "For stakeholder inquiries, request the public briefing packet.",
 
 
     // Tick 1: countdown target (April 1st)
@@ -404,7 +419,7 @@
 
     asOf: new Date().toISOString().slice(0,10),
 
-    snapshotNote: "Keep this simple and honest. Stakeholders care more about clarity than huge numbers.",
+    snapshotNote: "Snapshot metrics emphasize clarity, cadence, and program readiness.",
 
     kpis: [
       { label: "Public tools shipped", value: "1", note: "This dashboard is tool #1." },
@@ -460,7 +475,7 @@
       { q: "Is this page public on purpose?", a: "Yes—this is a shareable stakeholder view (no client private data)." },
       { q: "Do you track visitors or collect data?", a: "No. No logins, no analytics, no data collection." },
       { q: "What makes LSS different?", a: "We bias toward simple systems that hold under stress—less friction, better placement." },
-      { q: "Can this evolve over time?", a: "Yes—update KPIs and roadmap occasionally to keep it credible." }
+      { q: "Can this evolve over time?", a: "Yes—KPIs and the roadmap are refreshed as milestones are completed." }
     ]
   };
 
@@ -480,10 +495,10 @@
   $("brandTitle").innerHTML = `${esc(CFG.title)} <span class="badge">Public Dashboard</span>`;
   $("brandSub").textContent = CFG.subtitle;
   const joinEl = document.createElement("div");
-joinEl.className = "small";
-joinEl.style.marginTop = "8px";
-joinEl.innerHTML = `${CFG.joinMessage} <a href="https://facebook.com/elysianshine24" target="_blank" style="color:var(--accent); font-weight:700;">Message us →</a>`;
-document.querySelector(".brand").appendChild(joinEl);
+  joinEl.className = "small";
+  joinEl.style.marginTop = "8px";
+  joinEl.textContent = CFG.joinMessage;
+  document.querySelector(".brand").appendChild(joinEl);
 
   $("tickerNote").textContent = CFG.tickerNote;
   $("asOf").textContent = CFG.asOf;
@@ -534,6 +549,21 @@ document.querySelector(".brand").appendChild(joinEl);
   /* ======================
      TICKERS (live updating)
      ====================== */
+  document.body.classList.add("js-enabled");
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2, rootMargin: "0px 0px -10% 0px" });
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
   function endOfMarchLocal(now){
     // March 31 at 23:59:59 of the current year (or next year if already past)
     const y = now.getFullYear();
