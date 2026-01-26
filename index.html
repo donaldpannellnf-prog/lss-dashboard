@@ -51,7 +51,7 @@
       inset:-40px;
       background:
         linear-gradient(180deg, rgba(246,248,255,.78), rgba(238,246,255,.76) 45%, rgba(255,247,240,.80)),
-        url("hero.jpg") center/cover no-repeat;
+        url("assets/images/puzzleLSS.jpg") center/cover no-repeat;
       filter: saturate(1.05) contrast(1.02);
       opacity:.18;               /* aesthetic strength */
       pointer-events:none;
@@ -100,6 +100,25 @@
       gap:10px;
       justify-content:center;
       flex-wrap:wrap;
+    }
+
+    .logoWrap{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:4px;
+      border-radius:999px;
+      background:rgba(255,255,255,.78);
+      border:1px solid rgba(15,23,42,.08);
+      box-shadow: 0 6px 16px rgba(15,23,42,.12);
+    }
+    .logo{
+      width:28px;
+      height:28px;
+      border-radius:999px;
+      object-fit:cover;
+      display:block;
+      filter:saturate(1.05) contrast(1.05);
     }
 
     .badge{
@@ -241,6 +260,36 @@
       text-align:center;
     }
 
+    .faqItem{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .faqToggle{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      width:100%;
+      border:0;
+      background:none;
+      padding:0;
+      font:inherit;
+      color:var(--text);
+      cursor:pointer;
+      text-align:left;
+    }
+    .faqToggle .panelTitle{
+      justify-content:flex-start;
+      margin:0;
+    }
+    .faqAnswer{
+      display:none;
+      text-align:left;
+    }
+    .faqItem.is-open .faqAnswer{
+      display:block;
+    }
+
     ul, ol{
       margin:0;
       padding-left:18px;
@@ -303,18 +352,21 @@
   <div class="wrap">
     <div class="top">
       <div class="brand">
-        <h1 id="brandTitle">Life Systems Studio <span class="badge">Public Dashboard</span></h1>
+        <h1 id="brandTitle">
+          <span class="logoWrap"><img class="logo" src="assets/images/LSSlogo.jpg" alt="Life Systems Studio logo"></span>
+          Life Systems Studio <span class="badge">Public Dashboard</span>
+        </h1>
         <div class="sub" id="brandSub"></div>
 
         <!-- tickers centered under title -->
         <div class="tickerRow">
-          <div class="ticker" title="Countdown to April 1st">
+          <div class="ticker" title="Countdown to project end">
             <span class="dot"></span>
             <span>Project ends:</span>
             <strong class="mono" id="countdown">—</strong>
           </div>
 
-          <div class="ticker" title="Projection based on days remaining until end of March">
+          <div class="ticker" title="Projection increases every 2 hours until the end">
             <span class="dot g"></span>
             <span>Satisfied customers (projection):</span>
             <strong class="mono" id="satisfied">—</strong>
@@ -390,6 +442,7 @@
 
     <section class="card">
       <h2>FAQ</h2>
+      <div class="small muted">Click a question to expand. No data is saved.</div>
       <div class="listWrap" id="faq"></div>
     </section>
 
@@ -413,15 +466,17 @@
     joinMessage: "For stakeholder inquiries, request the public briefing packet.",
 
 
-    // Tick 1: countdown target (April 1st)
-    countdownTargetISO: "2026-04-01T00:00:00",
+    // Tick 1: project timing (Jan 25 @ 8pm PT + 93 hours)
+    projectStartMonth: 1, // 1 = January
+    projectStartDay: 25,
+    projectStartHourPT: 20,
+    projectDurationHours: 93,
 
-    // Tick 2: projection to end of March
-    // Projection = baseSatisfied * (growthFactor ** daysRemainingToEndOfMarch)
+    // Tick 2: projection increments every 2 hours until end
     baseSatisfied: 3,
-    growthFactor: .005,
+    projectionStepHours: 2,
 
-    tickerNote: "Countdown runs to April 1st. The projection uses days remaining until March 31st.",
+    tickerNote: "Countdown runs to Jan 25 @ 8pm PT + 93 hours. Projection increases by +1 every 2 hours until the end.",
 
     asOf: new Date().toISOString().slice(0,10),
 
@@ -520,7 +575,10 @@
   /* =========
      SET TEXT
      ========= */
-  $("brandTitle").innerHTML = `${esc(CFG.title)} <span class="badge">Public Dashboard</span>`;
+  $("brandTitle").innerHTML = `
+    <span class="logoWrap"><img class="logo" src="assets/images/LSSlogo.jpg" alt="Life Systems Studio logo"></span>
+    ${esc(CFG.title)} <span class="badge">Public Dashboard</span>
+  `;
   $("brandSub").textContent = CFG.subtitle;
   const joinEl = document.createElement("div");
   joinEl.className = "small";
@@ -567,11 +625,23 @@
   faqEl.innerHTML="";
   CFG.faq.forEach(item=>{
     const box = document.createElement("div");
-    box.className = "panel";
-    box.innerHTML = `<div class="panelTitle" style="justify-content:flex-start; font-weight:900;">
+    box.className = "panel faqItem";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "faqToggle";
+    button.setAttribute("aria-expanded", "false");
+    button.innerHTML = `<div class="panelTitle" style="font-weight:900;">
         <span class="dot"></span>${esc(item.q)}
-      </div>
-      <div class="small" style="text-align:left">${esc(item.a)}</div>`;
+      </div>`;
+    const answer = document.createElement("div");
+    answer.className = "small faqAnswer";
+    answer.textContent = item.a;
+    button.addEventListener("click", () => {
+      const isOpen = box.classList.toggle("is-open");
+      button.setAttribute("aria-expanded", String(isOpen));
+    });
+    box.appendChild(button);
+    box.appendChild(answer);
     faqEl.appendChild(box);
   });
 
@@ -615,14 +685,66 @@
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
-  function endOfMarchLocal(now){
-    // March 31 at 23:59:59 of the current year (or next year if already past)
-    const y = now.getFullYear();
-    const eom = new Date(y, 2, 31, 23, 59, 59); // month 2 = March
-    if(now > eom){
-      return new Date(y+1, 2, 31, 23, 59, 59);
+  const PACIFIC_TZ = "America/Los_Angeles";
+
+  function getPacificYear(now){
+    const parts = new Intl.DateTimeFormat("en-US", { timeZone: PACIFIC_TZ, year: "numeric" }).formatToParts(now);
+    return Number(parts.find(p => p.type === "year").value);
+  }
+
+  function zonedTimeToUtc({ year, month, day, hour, minute, second }, timeZone){
+    const utcDate = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      hour12: false,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    }).formatToParts(utcDate).reduce((acc, part) => {
+      if (part.type !== "literal") acc[part.type] = part.value;
+      return acc;
+    }, {});
+    const asUtc = Date.UTC(
+      Number(parts.year),
+      Number(parts.month) - 1,
+      Number(parts.day),
+      Number(parts.hour),
+      Number(parts.minute),
+      Number(parts.second)
+    );
+    const offset = asUtc - utcDate.getTime();
+    return new Date(utcDate.getTime() - offset);
+  }
+
+  function buildProjectWindow(now){
+    const pacificYear = getPacificYear(now);
+    const base = zonedTimeToUtc({
+      year: pacificYear,
+      month: CFG.projectStartMonth,
+      day: CFG.projectStartDay,
+      hour: CFG.projectStartHourPT,
+      minute: 0,
+      second: 0
+    }, PACIFIC_TZ);
+    const end = new Date(base.getTime() + CFG.projectDurationHours * 3600000);
+    if (now > end) {
+      const nextBase = zonedTimeToUtc({
+        year: pacificYear + 1,
+        month: CFG.projectStartMonth,
+        day: CFG.projectStartDay,
+        hour: CFG.projectStartHourPT,
+        minute: 0,
+        second: 0
+      }, PACIFIC_TZ);
+      return {
+        base: nextBase,
+        end: new Date(nextBase.getTime() + CFG.projectDurationHours * 3600000)
+      };
     }
-    return eom;
+    return { base, end };
   }
 
   function fmtDHMS(ms){
@@ -634,24 +756,26 @@
     return `${d}d ${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(ss).padStart(2,"0")}`;
   }
 
-  function daysRemainingCeil(now, target){
-    const ms = target.getTime() - now.getTime();
-    return Math.max(0, Math.ceil(ms / 86400000));
+  function hoursBetween(start, end){
+    return Math.max(0, Math.floor((end.getTime() - start.getTime()) / 3600000));
   }
-
-  const target = new Date(CFG.countdownTargetISO);
 
   function tick(){
     const now = new Date();
+    const window = buildProjectWindow(now);
+    const endTarget = window.end;
 
-    // Countdown to April 1
-    const cd = target.getTime() - now.getTime();
+    // Countdown to project end (Jan 25 @ 8pm PT + 93 hours)
+    const cd = endTarget.getTime() - now.getTime();
     $("countdown").textContent = fmtDHMS(cd);
 
-    // Projection to end of March
-    const marchEnd = endOfMarchLocal(now);
-    const dRem = daysRemainingCeil(now, marchEnd);
-    const projected = CFG.baseSatisfied * (CFG.growthFactor * dRem);
+    // Projection increments every 2 hours until end
+    const totalStepCount = Math.floor(hoursBetween(window.base, endTarget) / CFG.projectionStepHours);
+    const elapsedStepCount = Math.min(
+      totalStepCount,
+      Math.max(0, Math.floor(hoursBetween(window.base, now) / CFG.projectionStepHours))
+    );
+    const projected = CFG.baseSatisfied + elapsedStepCount;
 
     // keep readable: big numbers get commas
     $("satisfied").textContent = `${Math.round(projected).toLocaleString()} `;
