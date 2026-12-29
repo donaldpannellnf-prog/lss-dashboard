@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Studio forms · Life Systems Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#23383a,#0b1417 74%) fixed;color:#fff1d8;font:16px/1.55 system-ui,sans-serif}
+main{max-width:730px;margin:auto;padding:clamp(16px,5vw,46px) 18px}
+header{font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:#f3c288}
+h1{font:clamp(36px,6vw,54px)/1 Georgia;margin:14px 0 28px}
+nav,footer{display:flex;gap:8px;flex-wrap:wrap}
+button,a{border:1px solid #ad9163aa;border-radius:28px;color:#ffe1b1;background:#102024;text-decoration:none;padding:11px 17px;font:inherit;cursor:pointer}
+button[type=submit],a[aria-current],button:hover,a:hover{color:#231910;background:#f6cf96}
+section{margin-top:18px;background:#122125ed;padding:clamp(14px,4vw,32px);border:1px solid #e8ba732e;border-radius:18px;box-shadow:0 20px 50px #0003}
+h2{font:28px Georgia;margin:0 0 10px}
+label{display:block;margin:15px 0;color:#f0dabc}
+input,select,textarea{margin-top:5px;display:block;color:#302718;background:#fff4db;padding:12px;width:100%;font:16px/1.55 system-ui;border:1px solid #c8aa7e;border-radius:7px}
+textarea{min-height:105px;resize:vertical}
+small{display:block;color:#c1ceca;margin:12px 0 18px}
+output{display:block;color:#ffd294;margin-top:12px}
+:focus-visible{outline:3px solid #e99646;outline-offset:3px}
+@media(max-width:460px){nav a{font-size:14px;padding:10px 12px}}
+</style>
+<noscript>Enable JavaScript to use these forms.<style>main{display:none}</style></noscript>
+<main>
+<header>Life Systems Studio &nbsp; / &nbsp; Imperial, CA</header>
+<h1>Studio forms</h1>
+<nav aria-label="Choose a form"><a href="#journal">Journal</a><a href="#inspection">Inspection</a><a href="#inquiry">Inquiry</a></nav>
+<section id="journal">
+<h2>Reading journal</h2>
+<form method="post" autocomplete="off">
+<label>Book<select name="book"></select></label>
+<label>Chapter or page (optional)<input name="page" maxlength="90"></label>
+<label>What stayed with you?<textarea name="note" rows="6" maxlength="10000" required></textarea></label>
+<small>One saved entry per title in this browser. Saving replaces its previous entry. Anyone using this browser can read it. Download a copy to keep it elsewhere.</small>
+<footer><button type="submit">Save note</button><button type="button" data-export>Download note</button></footer>
+<output aria-live="polite"></output>
+</form></section>
+<section id="inspection" hidden>
+<h2>Vehicle inspection</h2>
+<form method="post" autocomplete="off">
+<label>Vehicle<input name="vehicle" placeholder="Year, make and model" required maxlength="100"></label>
+<label>Inspection date<input type="date" name="date" required></label>
+<label>Odometer in miles (optional)<input name="miles" type="number" min="0" step="1"></label>
+<label>Component or concern<input name="component" required maxlength="150"></label>
+<label>Inspection status<select name="status"><option>Not inspected</option><option>Checked</option><option>Needs follow-up</option></select></label>
+<label>Observation<textarea name="observation" maxlength="2000"></textarea></label>
+<label>Evidence or measurements<textarea name="evidence" maxlength="2000"></textarea></label>
+<label>Next check<textarea name="next" maxlength="2000"></textarea></label>
+<small>Log one finding per file. Download the record before leaving this page. No inspection data is sent to LSS.</small>
+<footer><button type="submit">Download record</button></footer><output aria-live="polite"></output>
+</form></section>
+<section id="inquiry" hidden>
+<h2>Ask about a storefront</h2>
+<form method="post" autocomplete="off">
+<label>Concept<select name="shop"><option>Pannell-O-Peas</option><option>Elysian Shine</option><option>Fix Nova</option><option>Lolo Snaks</option><option>Eyla’s GastroPub</option></select></label>
+<label>What would you like to know?<textarea name="question" maxlength="500" required></textarea></label>
+<small>Concept inquiry only. Review the draft in your email app before sending it to ponnellope@icloud.com. Please leave out private information. No orders or bookings.</small>
+<footer><button type="submit">Open email draft</button><button type="button" data-export>Download draft</button></footer><output aria-live="polite"></output>
+</form></section>
+</main>
+<script>
+'use strict';
+const titles=['The Pattern Observer','When Ignorance Dies','Against Drift','Armed Rhythm','The Pannell Papers','A Home Calling','Living in Pluto','Kingdom of NightFall','Astresentuture','Alone on Purpose','The Five Who Became Everything','The Man at the Door','Journey of Ten Uniquely Repeating History'];
+const [journal,inspection,inquiry]=document.forms;
+const value=(form,key)=>form.elements.namedItem(key).value.trim();
+function report(form,text){ form.querySelector('output').textContent=text }
+function route(){
+  const views=[...document.querySelectorAll('section')];
+  const id=views.find(v=>'#'+v.id===location.hash)?.id||'journal';
+  views.forEach(v=>v.hidden=v.id!==id);
+  document.querySelectorAll('nav a').forEach(a=>{
+    if(a.hash==='#'+id)a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+const today=new Date();
+inspection.elements.date.value=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const {book,page,note}=journal.elements;
+titles.forEach(t=>book.add(new Option(t,t)));
+const drafts=new Map();
+let active=book.value;
+const key=t=>'lss.forms.journal.v1.'+t;
+function load(){
+  active=book.value;
+  page.value=note.value='';
+  try{
+    const saved=drafts.get(active)||JSON.parse(localStorage.getItem(key(active))||'null');
+    page.value=saved?.page||'';
+    note.value=saved?.note||'';
+    report(journal,drafts.has(active)?'Unsaved changes':saved?'Saved entry loaded.':'');
+  }catch{report(journal,'Browser storage unavailable. Download your note instead.')}
+}
+load();
+book.onchange=load;
+note.oninput=page.oninput=()=>{
+  drafts.set(active,{page:page.value,note:note.value});
+  report(journal,'Unsaved changes');
+};
+journal.onsubmit=e=>{
+  e.preventDefault();
+  if(!note.value.trim())return report(journal,'Write a note before saving.');
+  try{
+    localStorage.setItem(key(active),JSON.stringify({page:page.value,note:note.value}));
+    drafts.delete(active);
+    report(journal,'Saved in this browser.');
+  }catch{report(journal,'Unable to save here. Download a copy instead.')}
+};
+function download(form){
+  if(!form.reportValidity())return;
+  const lines=[form.parentElement.querySelector('h2').textContent,''];
+  for(const control of form.querySelectorAll('input,select,textarea')){
+    const label=control.labels[0].firstChild.textContent.trim();
+    lines.push(label,control.value.trim()||'—','');
+  }
+  const a=document.createElement('a');
+  const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));
+  a.href=url;
+  a.download='LSS-'+form.parentElement.id+'-'+Date.now()+'.txt';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+  report(form,'Download requested.');
+}
+document.querySelectorAll('[data-export]').forEach(b=>b.onclick=()=>download(b.form));
+inspection.onsubmit=e=>{e.preventDefault();download(inspection)};
+function emailDraft(shop,question){
+  return 'mailto:ponnellope@icloud.com?subject='+encodeURIComponent(shop+' inquiry')+'&body='+encodeURIComponent('Hello LSS,\n\n'+question);
+}
+inquiry.onsubmit=e=>{
+  e.preventDefault();
+  const question=value(inquiry,'question');
+  if(!question)return report(inquiry,'Enter a question first.');
+  report(inquiry,'If your email app did not open, download the draft. Nothing was sent automatically.');
+  location.href=emailDraft(value(inquiry,'shop'),question);
+};
+</script>
+</html>
