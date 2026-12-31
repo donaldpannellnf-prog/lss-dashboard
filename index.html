@@ -422,30 +422,15 @@
         <div class="sub" id="brandSub"></div>
         <div class="brandLinks" id="brandLinks">
           <a class="linkPill" href="https://www.linkedin.com/in/donaldpannelljr/" target="_blank" rel="noopener"><span></span>LinkedIn</a>
-          <a class="linkPill fb" href="https://www.facebook.com/elysianshine24" target="_blank" rel="noopener"><span></span>Facebook</a>
+          <a class="linkPill" href="https://www.lifesystemsstudio.com/" target="_blank" rel="noopener"><span></span>Studio</a>
         </div>
 
-        <!-- tickers centered under title -->
-        <div class="tickerRow">
-          <div class="ticker" title="Countdown to project end">
-            <span class="dot"></span>
-            <span>Project ends:</span>
-            <strong class="mono" id="countdown">—</strong>
-          </div>
-
-          <div class="ticker" title="Projection increases every 2 hours until the end">
-            <span class="dot g"></span>
-            <span>Satisfied customers (projection):</span>
-            <strong class="mono" id="satisfied">—</strong>
-          </div>
-        </div>
-
-        <div class="small" id="tickerNote"></div>
+        <div class="tickerRow"><div class="ticker"><span class="dot"></span><span>2027 structure:</span><strong class="mono">5 divisions</strong></div><div class="ticker"><span class="dot g"></span><span>Stage:</span><strong class="mono">Development &amp; outreach</strong></div></div><div class="small" id="tickerNote"></div>
       </div>
 
       <div class="actions">
         <div class="pill"><span class="dot r"></span> As of: <b id="asOf">—</b></div>
-        <div class="pill"><span class="dot g"></span> No tracking • Public-safe</div>
+        <div class="pill"><span class="dot g"></span> Public portfolio</div>
       </div>
     </div>
   </div>
@@ -466,12 +451,12 @@
 
       <div class="grid" style="margin-top:14px;">
         <div class="panel">
-          <div class="panelTitle"><span class="dot g"></span>Deliverables</div>
+          <div class="panelTitle"><span class="dot g"></span>Public resources</div>
           <ul id="deliverables"></ul>
         </div>
 
         <div class="panel">
-          <div class="panelTitle"><span class="dot"></span>Offers</div>
+          <div class="panelTitle"><span class="dot"></span>Operating principles</div>
           <ul id="offers"></ul>
         </div>
       </div>
@@ -528,7 +513,7 @@
     </section>
 
     <section class="card">
-      <h2>Case Studies</h2>
+      <h2>2027 divisions</h2>
       <div class="small" id="caseStudiesIntro"></div>
       <div class="listWrap" id="caseStudies"></div>
     </section>
@@ -542,115 +527,158 @@
      EDIT ONLY THIS CONFIG
      ====================== */
   const CFG = {
-    title: "Life Systems Studio",
-    subtitle: "A public proof-of-work dashboard: what we do, what we’re building, and a clear stakeholder snapshot (no private data).",
-    joinMessage: "For stakeholder inquiries, request the public briefing packet.",
-    socialLinks: {
-      linkedin: "https://www.linkedin.com/in/donaldpannelljr/",
-      facebook: "https://www.facebook.com/elysianshine24"
+  "title": "Life Systems Studio",
+  "subtitle": "One studio for creative work, practical services, and community improvement.",
+  "joinMessage": "Explore our public projects or contact the studio through the website.",
+  "socialLinks": {
+    "linkedin": "https://www.linkedin.com/in/donaldpannelljr/",
+    "studio": "https://www.lifesystemsstudio.com/"
+  },
+  "founder": {
+    "name": "Donny",
+    "image": "assets/images/DonLSSsmileposter.jpg",
+    "bio": "Systems & Concept Developer. I work at the intersection of operations, systems, and human behavior, focusing on practical improvements to everyday life."
+  },
+  "tickerNote": "Development priorities, not confirmed service availability or customer results.",
+  "asOf": "2026-12-31",
+  "snapshotNote": "Year-end readiness snapshot; milestones are reported only when verified.",
+  "kpis": [
+    {
+      "label": "Divisions",
+      "value": "5",
+      "note": "CREATE, CLEAN, REPAIR, GROW, GIVE."
     },
-    founder: {
-      name: "Donny",
-      image: "assets/images/DonLSSsmileposter.jpg",
-      bio: "Business Operations–focused professional with experience in process improvement, workflow analysis, compliance support, and systems optimization in regulated environments.\n\nI work at the intersection of operations, systems, and human behavior — focusing on how real work gets done under constraint."
+    {
+      "label": "Public repositories",
+      "value": "8",
+      "note": "Existing project code and public resources."
     },
-
-
-    // Tick 1: project timing (Jan 25 @ 8pm PT + 93 hours)
-    projectStartMonth: 1, // 1 = January
-    projectStartDay: 25,
-    projectStartHourPT: 20,
-    projectDurationHours: 93,
-
-    // Tick 2: projection increments every 2 hours until end
-    baseSatisfied: 3,
-    projectionStepHours: 2,
-
-    tickerNote: "Countdown runs to Jan 25 @ 8pm PT + 93 hours. Projection increases by +1 every 2 hours until the end.",
-
-    asOf: new Date().toISOString().slice(0,10),
-
-    snapshotNote: "Snapshot metrics emphasize clarity, cadence, and program readiness.",
-
-    kpis: [
-      { label: "Public tools shipped", value: "1", note: "This dashboard is tool #1." },
-      { label: "Templates in library", value: "3", note: "Intake, reset, follow-up." },
-      { label: "Workshops delivered", value: "0", note: "Launching weekly cadence." },
-      { label: "Partner pilots", value: "Open", note: "Seeking first pilot." }
+    {
+      "label": "Service divisions",
+      "value": "3",
+      "note": "Concept and inquiry stage."
+    },
+    {
+      "label": "Community",
+      "value": "Outreach",
+      "note": "Activities depend on permission and readiness."
+    }
+  ],
+  "mission": "Explore ideas, build practical systems, and improve everyday life under one Life Systems Studio umbrella.",
+  "deliverables": [
+    "Literary projects and public readers",
+    "Interactive reflection and practical tools",
+    "Service concepts and inquiry forms",
+    "Community resources and approved project updates"
+  ],
+  "offers": [
+    "Protect personal information",
+    "Distinguish concepts and inquiries from confirmed services",
+    "Observe, test and improve before making commitments"
+  ],
+  "roadmap": {
+    "now": [
+      "Maintain existing public resources",
+      "Clarify service concepts under CLEAN, REPAIR and GROW",
+      "Develop GIVE through community outreach"
     ],
-
-    mission:
-      "We help people (and small teams) rebuild structure after chaos by reducing friction and placing the next right piece—one step at a time.",
-
-    deliverables: [
-      "Clarity map: priorities, open loops, bottlenecks",
-      "Lightweight dashboards + templates (easy to reuse)",
-      "Workshop insight sheet + action plan",
-      "Optional weekly cadence for momentum"
+    "next": [
+      "Confirm operational readiness before offering services",
+      "Validate inquiries and prepare practical resources",
+      "Document approved milestones"
     ],
-
-    offers: [
-      "Free group workshops (community resets)",
-      "1:1 Systems Session (single deep reset)",
-      "Ongoing support (weekly tune-ups)"
-    ],
-
-    roadmap: {
-      now: [
-        "Publish 3 public tools",
-        "Run weekly workshops",
-        "Standardize client portfolio pack"
+    "later": [
+      "Expand the public tool library",
+      "Share verified project outcomes",
+      "Review archived concepts when appropriate"
+    ]
+  },
+  "howIntro": "A practical, repeatable approach to creating, maintaining and improving systems.",
+  "howSteps": [
+    "Observe the need",
+    "Define the smallest useful next step",
+    "Develop or improve the resource",
+    "Verify that it works",
+    "Document what changed"
+  ],
+  "faq": [
+    {
+      "q": "What is the 2027 structure?",
+      "a": "Five divisions within one studio: CREATE, CLEAN, REPAIR, GROW and GIVE."
+    },
+    {
+      "q": "Can I book a service now?",
+      "a": "The service pages accept inquiries only. Availability, bookings, orders and payments are not confirmed."
+    },
+    {
+      "q": "What happens to earlier business ideas?",
+      "a": "Lolo Snaks and Eyla’s GastroPub remain public concept prototypes, outside the five active development divisions."
+    },
+    {
+      "q": "Does this dashboard collect personal data?",
+      "a": "This page has no sign-in or response form. External website and Google Forms links have their own privacy settings."
+    }
+  ],
+  "caseStudiesIntro": "Five divisions, one studio. Existing tools and concept pages remain accessible.",
+  "caseStudies": [
+    {
+      "title": "CREATE",
+      "focus": "Writing, digital resources, and practical systems.",
+      "outcomes": [
+        "Public books and working editions",
+        "NeoHippo Switch and Clarity Loop"
       ],
-      next: [
-        "Partner pilot package",
-        "Outcomes + case study format",
-        "Referral loop + onboarding flow"
-      ],
-      later: [
-        "Course library",
-        "Community cohorts",
-        "Public tool gallery + downloads"
+      "href": "books/",
+      "linkLabel": "Open the public reading room",
+      "extra": [
+        {
+          "href": "https://donaldpannellnf-prog.github.io/The-NeoHippo-Switch/",
+          "label": "NeoHippo Switch"
+        },
+        {
+          "href": "https://donaldpannellnf-prog.github.io/life-systems-studio-feedback-loop/",
+          "label": "Clarity Loop"
+        }
       ]
     },
-
-    howIntro: "A calm, repeatable process. No complicated systems—just structure that holds under stress.",
-    howSteps: [
-      "Quick intake: what’s chaotic, urgent, and stuck",
-      "Map friction: bottlenecks + open tabs",
-      "Choose the smallest next piece that creates momentum",
-      "Drop in a template/dashboard to hold the system",
-      "Send a short action plan + optional cadence"
-    ],
-
-    faq: [
-      { q: "Is this page public on purpose?", a: "Yes—this is a shareable stakeholder view (no client private data)." },
-      { q: "Do you track visitors or collect data?", a: "No. No logins, no analytics, no data collection." },
-      { q: "What makes LSS different?", a: "We bias toward simple systems that hold under stress—less friction, better placement." },
-      { q: "Can this evolve over time?", a: "Yes—update KPIs and roadmap occasionally to keep it credible." }
-    ],
-
-    caseStudiesIntro: "Short, anonymized snapshots that show outcomes without exposing client details.",
-    caseStudies: [
-      {
-        title: "Community reset sprint",
-        focus: "Rebuilt weekly cadence for a volunteer team in two sessions.",
-        outcomes: [
-          "Clarified top 3 priorities and decision owners",
-          "Replaced 12 open loops with a single tracker",
-          "Established a 30-minute weekly reset ritual"
-        ]
-      },
-      {
-        title: "Solo founder stabilization",
-        focus: "Reduced operational overload with a simple dashboard + templates.",
-        outcomes: [
-          "Cut daily task triage from 2 hours to 30 minutes",
-          "Introduced a 3-step intake flow for new requests",
-          "Created a reusable weekly planning template"
-        ]
-      }
-    ]
-  };
+    {
+      "title": "CLEAN · Elysian Shine",
+      "focus": "Cleaning service concept; inquiry stage.",
+      "outcomes": [
+        "Residential and small-space cleaning"
+      ],
+      "href": "https://donaldpannellnf-prog.github.io/elysian-shine/",
+      "linkLabel": "Explore CLEAN"
+    },
+    {
+      "title": "REPAIR · Fix Nova",
+      "focus": "Auto and small home repair concept; inquiry stage.",
+      "outcomes": [
+        "Basic maintenance and inspection inquiries"
+      ],
+      "href": "https://donaldpannellnf-prog.github.io/fix-nova/",
+      "linkLabel": "Explore REPAIR"
+    },
+    {
+      "title": "GROW · Pannell-O-Peas",
+      "focus": "Lawn care and outdoor upkeep concept; inquiry stage.",
+      "outcomes": [
+        "Lawn care and yard maintenance inquiries"
+      ],
+      "href": "https://donaldpannellnf-prog.github.io/pannell-o-peas/",
+      "linkLabel": "Explore GROW"
+    },
+    {
+      "title": "GIVE · LSS Community",
+      "focus": "Community improvement and volunteer outreach.",
+      "outcomes": [
+        "Participation and activities subject to permission and safety requirements"
+      ],
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSco6LWAHi18HZQA-SZpXFPe6uwtKaOg33hLLnuEO_DvcraRNA/viewform",
+      "linkLabel": "Contact the studio"
+    }
+  ]
+};
 
   /* ==============
      RENDER HELPERS
@@ -667,7 +695,7 @@
     el.innerHTML = "";
     const items = [
       { label: "LinkedIn", href: links.linkedin, cls: "" },
-      { label: "Facebook", href: links.facebook, cls: "fb" }
+      { label: "Studio", href: links.studio, cls: "" }
     ];
     items.forEach(item => {
       if (!item.href) return;
@@ -782,6 +810,15 @@
       list.appendChild(li);
     });
     box.appendChild(list);
+    [{href:item.href,label:item.linkLabel}, ...(item.extra||[])].forEach(resource=>{
+      if (!resource.href) return;
+      const link=document.createElement("a");
+      link.className="linkPill";
+      link.style.marginTop="8px";
+      link.href=resource.href;
+      link.textContent=resource.label;
+      box.appendChild(link);
+    });
     caseStudiesEl.appendChild(box);
   });
 
@@ -803,104 +840,6 @@
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
-  const PACIFIC_TZ = "America/Los_Angeles";
-
-  function getPacificYear(now){
-    const parts = new Intl.DateTimeFormat("en-US", { timeZone: PACIFIC_TZ, year: "numeric" }).formatToParts(now);
-    return Number(parts.find(p => p.type === "year").value);
-  }
-
-  function zonedTimeToUtc({ year, month, day, hour, minute, second }, timeZone){
-    const utcDate = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
-    const parts = new Intl.DateTimeFormat("en-US", {
-      timeZone,
-      hour12: false,
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit"
-    }).formatToParts(utcDate).reduce((acc, part) => {
-      if (part.type !== "literal") acc[part.type] = part.value;
-      return acc;
-    }, {});
-    const asUtc = Date.UTC(
-      Number(parts.year),
-      Number(parts.month) - 1,
-      Number(parts.day),
-      Number(parts.hour),
-      Number(parts.minute),
-      Number(parts.second)
-    );
-    const offset = asUtc - utcDate.getTime();
-    return new Date(utcDate.getTime() - offset);
-  }
-
-  function buildProjectWindow(now){
-    const pacificYear = getPacificYear(now);
-    const base = zonedTimeToUtc({
-      year: pacificYear,
-      month: CFG.projectStartMonth,
-      day: CFG.projectStartDay,
-      hour: CFG.projectStartHourPT,
-      minute: 0,
-      second: 0
-    }, PACIFIC_TZ);
-    const end = new Date(base.getTime() + CFG.projectDurationHours * 3600000);
-    if (now > end) {
-      const nextBase = zonedTimeToUtc({
-        year: pacificYear + 1,
-        month: CFG.projectStartMonth,
-        day: CFG.projectStartDay,
-        hour: CFG.projectStartHourPT,
-        minute: 0,
-        second: 0
-      }, PACIFIC_TZ);
-      return {
-        base: nextBase,
-        end: new Date(nextBase.getTime() + CFG.projectDurationHours * 3600000)
-      };
-    }
-    return { base, end };
-  }
-
-  function fmtDHMS(ms){
-    const s = Math.max(0, Math.floor(ms/1000));
-    const d = Math.floor(s / 86400);
-    const h = Math.floor((s % 86400) / 3600);
-    const m = Math.floor((s % 3600) / 60);
-    const ss = s % 60;
-    return `${d}d ${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(ss).padStart(2,"0")}`;
-  }
-
-  function hoursBetween(start, end){
-    return Math.max(0, Math.floor((end.getTime() - start.getTime()) / 3600000));
-  }
-
-  function tick(){
-    const now = new Date();
-    const window = buildProjectWindow(now);
-    const endTarget = window.end;
-
-    // Countdown to project end (Jan 25 @ 8pm PT + 93 hours)
-    const cd = endTarget.getTime() - now.getTime();
-    $("countdown").textContent = fmtDHMS(cd);
-
-    // Projection increments every 2 hours until end
-    const totalStepCount = Math.floor(hoursBetween(window.base, endTarget) / CFG.projectionStepHours);
-    const elapsedStepCount = Math.min(
-      totalStepCount,
-      Math.max(0, Math.floor(hoursBetween(window.base, now) / CFG.projectionStepHours))
-    );
-    const projected = CFG.baseSatisfied + elapsedStepCount;
-
-    // keep readable: big numbers get commas
-    $("satisfied").textContent = `${Math.round(projected).toLocaleString()} `;
-  }
-
-  tick();
-  setInterval(tick, 1000);
 </script>
 </body>
 </html>
