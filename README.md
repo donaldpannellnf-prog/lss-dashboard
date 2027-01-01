@@ -7,6 +7,7 @@ Public portfolio, reading room, division directory and dated updates.
 - [Open public site](https://donaldpannellnf-prog.github.io/lss-dashboard/)
 - [Life Systems Studio](https://www.lifesystemsstudio.com/)
 - [Studio dashboard](https://donaldpannellnf-prog.github.io/lss-dashboard/)
+- [Innovation Lab project directory](https://donaldpannellnf-prog.github.io/lss-dashboard/innovation-lab/)
 - [Public change history](https://donaldpannellnf-prog.github.io/lss-dashboard/updates/)
 
 ## Status
